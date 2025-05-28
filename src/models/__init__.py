@@ -1,4 +1,5 @@
 from .user import User
-from .task import Task
+from.chat_session import ChatSession
+from .message import Message
 
-__all__ = ["User", "Task"]
+__all__ = ["User", "ChatSession", "Message"]

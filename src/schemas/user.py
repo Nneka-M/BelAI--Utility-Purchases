@@ -1,17 +1,18 @@
+from datetime import datetime
+
 from pydantic import BaseModel, EmailStr
 from typing import Optional
 
 class UserBase(BaseModel):
-    name: str
+    username: str
     email: EmailStr
 
 class UserCreate(UserBase):
-    role: Optional[str] = "regular"
+    pass
 
 class UserOut(UserBase):
     id: int
-    role: str
+    created_at: datetime
 
-
-    class config:
+    class Config:
         orm_mode = True
