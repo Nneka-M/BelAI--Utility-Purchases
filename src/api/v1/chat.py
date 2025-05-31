@@ -34,8 +34,6 @@ async def english_chat(message: str):
 
     return {"message": response.text.strip(), "total_tokens": response.usage_metadata.total_token_count}
 
-    
-
 @router.post("/fr")
 async def french_chat(message: str):
     # appends the user message to the chat log 

@@ -1,5 +1,5 @@
 from fastapi import FastAPI
-from src.api.v1 import chat
+from .api.v1 import chat
 
 app = FastAPI(title="BelAI")
 
