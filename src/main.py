@@ -1,5 +1,8 @@
 from fastapi import FastAPI
 from .api.v1 import chat
+from dotenv import load_dotenv
+
+load_dotenv()
 
 app = FastAPI(title="BelAI")
 
