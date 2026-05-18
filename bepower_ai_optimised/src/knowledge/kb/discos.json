@@ -1,0 +1,365 @@
+[
+  {
+    "id": "item_abuja electricity distribution company",
+    "name": "Abuja Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Abuja Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_eko electricity distribution company",
+    "name": "Eko Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Eko Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_ikeja electricity distribution company",
+    "name": "Ikeja Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Ikeja Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_ibadan electricity distribution company",
+    "name": "Ibadan Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Ibadan Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_enugu electricity distribution company",
+    "name": "Enugu Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Enugu Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_port harcourt electricity distribution company",
+    "name": "Port Harcourt Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Port Harcourt Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_jos electricity distribution",
+    "name": "Jos Electricity Distribution",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Jos Electricity Distribution"
+    }
+  },
+  {
+    "id": "item_kaduna electricity distribution company",
+    "name": "Kaduna Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Kaduna Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_kano electricity distribution company",
+    "name": "Kano Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Kano Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_brains & hammers, life camp",
+    "name": "Brains & Hammers, Life Camp",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Brains & Hammers, Life Camp"
+    }
+  },
+  {
+    "id": "item_protogy (service unavailable)",
+    "name": "PROTOGY (Service Unavailable)",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "PROTOGY (Service Unavailable)"
+    }
+  },
+  {
+    "id": "item_phisbond (service unavailable)",
+    "name": "PHISBOND (Service Unavailable)",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "PHISBOND (Service Unavailable)"
+    }
+  },
+  {
+    "id": "item_accesspower",
+    "name": "ACCESSPOWER",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "ACCESSPOWER"
+    }
+  },
+  {
+    "id": "item_aba power limited electricity company",
+    "name": "Aba Power Limited Electricity Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Aba Power Limited Electricity Company"
+    }
+  },
+  {
+    "id": "item_benin electricity distribution company",
+    "name": "Benin Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Benin Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_yola electricity distribution company",
+    "name": "Yola Electricity Distribution Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Yola Electricity Distribution Company"
+    }
+  },
+  {
+    "id": "item_koios renewable energy",
+    "name": "KOIOS Renewable Energy",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "KOIOS Renewable Energy"
+    }
+  },
+  {
+    "id": "item_streamaco",
+    "name": "Streamaco",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Streamaco"
+    }
+  },
+  {
+    "id": "item_sao energies",
+    "name": "Sao Energies",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Sao Energies"
+    }
+  },
+  {
+    "id": "item_darway coast",
+    "name": "Darway Coast",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Darway Coast"
+    }
+  },
+  {
+    "id": "item_buypower x streamaco 1",
+    "name": "Buypower X Streamaco 1",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Buypower X Streamaco 1"
+    }
+  },
+  {
+    "id": "item_buypower x streamaco 2",
+    "name": "Buypower X Streamaco 2",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Buypower X Streamaco 2"
+    }
+  },
+  {
+    "id": "item_buypower x streamaco 3",
+    "name": "Buypower X Streamaco 3",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Buypower X Streamaco 3"
+    }
+  },
+  {
+    "id": "item_steamaco-sts",
+    "name": "STEAMACO-STS",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "STEAMACO-STS"
+    }
+  },
+  {
+    "id": "item_ashipa",
+    "name": "Ashipa",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Ashipa"
+    }
+  },
+  {
+    "id": "item_maskh",
+    "name": "Maskh",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Maskh"
+    }
+  },
+  {
+    "id": "item_araromi obu",
+    "name": "Araromi Obu",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Araromi Obu"
+    }
+  },
+  {
+    "id": "item_eedc ukniaf agborou-onuorie pilot (service unavailable)",
+    "name": "EEDC UKNIAF Agborou-Onuorie Pilot (Service Unavailable)",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "EEDC UKNIAF Agborou-Onuorie Pilot (Service Unavailable)"
+    }
+  },
+  {
+    "id": "item_bonny utility company",
+    "name": "Bonny Utility Company",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Bonny Utility Company"
+    }
+  },
+  {
+    "id": "item_enercon nigeria",
+    "name": "Enercon Nigeria",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Enercon Nigeria"
+    }
+  },
+  {
+    "id": "item_mega plaza",
+    "name": "Mega Plaza",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Mega Plaza"
+    }
+  },
+  {
+    "id": "item_nigerian electricity supply corporation",
+    "name": "Nigerian Electricity Supply Corporation",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Nigerian Electricity Supply Corporation"
+    }
+  },
+  {
+    "id": "item_aiyegun",
+    "name": "Aiyegun",
+    "metadata": {
+      "type": "option",
+      "option_group": "electricity_disco_list",
+      "intent": "buy_electricity",
+      "category": "disco",
+      "name": "Aiyegun"
+    }
+  }
+]

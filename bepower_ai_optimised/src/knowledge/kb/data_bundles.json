@@ -1,0 +1,2619 @@
+[
+  {
+    "id": "mtn_1.5gb_daily",
+    "name": "1.5GB 2-Day Plan Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 600,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "1.5GB",
+      "intent": "buy_data",
+      "name": "1.5GB 2-Day Plan Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "mtn_unknown_daily",
+    "name": "10MB daily Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "10MB daily Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "mtn_1gb_daily",
+    "name": "1GB Daily Plan + 3mins. Daily Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB Daily Plan + 3mins. Daily Plan Valid For 1 Day"
+    }
+  },
+  {
+    "id": "mtn_2.5gb_daily",
+    "name": "2.5GB 2-Day Plan Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 900,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "2.5GB",
+      "intent": "buy_data",
+      "name": "2.5GB 2-Day Plan Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "mtn_2.5gb_daily",
+    "name": "2.5GB Daily Plan Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 750,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "2.5GB",
+      "intent": "buy_data",
+      "name": "2.5GB Daily Plan Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "mtn_unknown_daily",
+    "name": "230MB Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 200,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "230MB Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "mtn_2gb_daily",
+    "name": "2GB Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 750,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "mtn_3.2gb_daily",
+    "name": "3.2GB 2-Day Plan Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "3.2GB",
+      "intent": "buy_data",
+      "name": "3.2GB 2-Day Plan Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "mtn_3.5gb_daily",
+    "name": "3.5GB Daily Plan Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "3.5GB",
+      "intent": "buy_data",
+      "name": "3.5GB Daily Plan Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "mtn_4gb_daily",
+    "name": "4GB 2Days Plan Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1200,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "4GB",
+      "intent": "buy_data",
+      "name": "4GB 2Days Plan Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "mtn_5.5gb_daily",
+    "name": "5.5GB 2Days Plan Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "5.5GB",
+      "intent": "buy_data",
+      "name": "5.5GB 2Days Plan Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "mtn_unknown_daily",
+    "name": "500MB Daily Plan Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 350,
+      "option_group": "data_bundle_mtn_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "500MB Daily Plan Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "mtn_1.5gb_weekly",
+    "name": "1.5GB Weekly Plan Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "1.5GB",
+      "intent": "buy_data",
+      "name": "1.5GB Weekly Plan Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_1.8gb_weekly",
+    "name": "1.8GB + 6mins + 5 SMS, valid for 7 days Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "1.8GB",
+      "intent": "buy_data",
+      "name": "1.8GB + 6mins + 5 SMS, valid for 7 days Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_11gb_weekly",
+    "name": "11GB WEEKLY Plan Valid For 7 DAYS",
+    "metadata": {
+      "type": "option",
+      "price": 3500,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "11GB",
+      "intent": "buy_data",
+      "name": "11GB WEEKLY Plan Valid For 7 DAYS"
+    }
+  },
+  {
+    "id": "mtn_1gb_weekly",
+    "name": "1GB Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 800,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_1gb_weekly",
+    "name": "1GB+5mins Weekly Plan Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 800,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB+5mins Weekly Plan Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_20gb_weekly",
+    "name": "20GB Weekly Plan Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "20GB",
+      "intent": "buy_data",
+      "name": "20GB Weekly Plan Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_3.3gb_weekly",
+    "name": "3.3GB Weekly Plan Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "3.3GB",
+      "intent": "buy_data",
+      "name": "3.3GB Weekly Plan Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_3.5gb_weekly",
+    "name": "3.5GB Weekly Plan Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "3.5GB",
+      "intent": "buy_data",
+      "name": "3.5GB Weekly Plan Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_unknown_weekly",
+    "name": "600MB + 2mins + 2 SMS, valid for 7 days Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "600MB + 2mins + 2 SMS, valid for 7 days Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_6gb_weekly",
+    "name": "6GB Weekly Plan Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "6GB",
+      "intent": "buy_data",
+      "name": "6GB Weekly Plan Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "mtn_12.5gb_weekly",
+    "name": "Get 12.5GB + 36mins + 15 SMS & move to XtraValue Monthly Plan Valid For 7 days",
+    "metadata": {
+      "type": "option",
+      "price": 5500,
+      "option_group": "data_bundle_mtn_weekly",
+      "volume_of_data": "12.5GB",
+      "intent": "buy_data",
+      "name": "Get 12.5GB + 36mins + 15 SMS & move to XtraValue Monthly Plan Valid For 7 days"
+    }
+  },
+  {
+    "id": "mtn_10gb_monthly",
+    "name": "10GB+10mins Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 4500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "10GB",
+      "intent": "buy_data",
+      "name": "10GB+10mins Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_12.5gb_monthly",
+    "name": "12.5GB + 36mins + 15 SMS, valid for 7 days Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 5500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "12.5GB",
+      "intent": "buy_data",
+      "name": "12.5GB + 36mins + 15 SMS, valid for 7 days Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_12.5gb_monthly",
+    "name": "12.5GB Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 5500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "12.5GB",
+      "intent": "buy_data",
+      "name": "12.5GB Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_16.5gb_monthly",
+    "name": "16.5GB+10mins Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 6500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "16.5GB",
+      "intent": "buy_data",
+      "name": "16.5GB+10mins Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_165gb_monthly",
+    "name": "165GB Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 35000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "165GB",
+      "intent": "buy_data",
+      "name": "165GB Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_2.7gb_monthly",
+    "name": "2.7GB+15mins, valid for 30 days Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "2.7GB",
+      "intent": "buy_data",
+      "name": "2.7GB+15mins, valid for 30 days Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_2.7gb_monthly",
+    "name": "2.7GB+5mins Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "2.7GB",
+      "intent": "buy_data",
+      "name": "2.7GB+5mins Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_2.7gb_monthly",
+    "name": "2.7GB+5mins Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "2.7GB",
+      "intent": "buy_data",
+      "name": "2.7GB+5mins Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_20gb_monthly",
+    "name": "20GB Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 7500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "20GB",
+      "intent": "buy_data",
+      "name": "20GB Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_20gb_monthly",
+    "name": "20GB+2GB YouTube Night+300MB YouTube Music + 25min Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 7500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "20GB",
+      "intent": "buy_data",
+      "name": "20GB+2GB YouTube Night+300MB YouTube Music + 25min Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_25gb_monthly",
+    "name": "25GB Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 9000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "25GB",
+      "intent": "buy_data",
+      "name": "25GB Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_3.5gb_monthly",
+    "name": "3.5GB + 5mins + 2GB All Night Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "3.5GB",
+      "intent": "buy_data",
+      "name": "3.5GB + 5mins + 2GB All Night Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_3.5gb_monthly",
+    "name": "3.5GB+5mins Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "3.5GB",
+      "intent": "buy_data",
+      "name": "3.5GB+5mins Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_34gb_monthly",
+    "name": "34GB, valid for 30 days Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 10000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "34GB",
+      "intent": "buy_data",
+      "name": "34GB, valid for 30 days Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "mtn_36gb_monthly",
+    "name": "36GB Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 11000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "36GB",
+      "intent": "buy_data",
+      "name": "36GB Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_5.5gb_monthly",
+    "name": "5.5GB+15mins, valid for 30 days Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "5.5GB",
+      "intent": "buy_data",
+      "name": "5.5GB+15mins, valid for 30 days Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "mtn_65gb_monthly",
+    "name": "65GB Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 16000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "65GB",
+      "intent": "buy_data",
+      "name": "65GB Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_70gb_monthly",
+    "name": "70GB+20000 talktime@N20000 valid for 30 days Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 20000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "70GB",
+      "intent": "buy_data",
+      "name": "70GB+20000 talktime@N20000 valid for 30 days Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "mtn_75gb_monthly",
+    "name": "75GB Monthly Plan Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 18000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "75GB",
+      "intent": "buy_data",
+      "name": "75GB Monthly Plan Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_7gb_monthly",
+    "name": "7GB Monthly Bundle Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "7GB",
+      "intent": "buy_data",
+      "name": "7GB Monthly Bundle Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_1.8gb_monthly",
+    "name": "Get 1.8GB + 6mins + 5 SMS, valid for 30 days & mo Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "1.8GB",
+      "intent": "buy_data",
+      "name": "Get 1.8GB + 6mins + 5 SMS, valid for 30 days & mo Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_14.5gb_monthly",
+    "name": "Get 14.5GB for 5000 Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "14.5GB",
+      "intent": "buy_data",
+      "name": "Get 14.5GB for 5000 Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_5.5gb_monthly",
+    "name": "Get 5.5GB + 8mins + 7 SMS, valid for 30 days & mov Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "5.5GB",
+      "intent": "buy_data",
+      "name": "Get 5.5GB + 8mins + 7 SMS, valid for 30 days & mov Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_6.75gb_monthly",
+    "name": "Get 6.75GB for N3000 Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_mtn_monthly",
+      "volume_of_data": "6.75GB",
+      "intent": "buy_data",
+      "name": "Get 6.75GB for N3000 Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "mtn_150gb_2months",
+    "name": "150GB 2-Month Plan Monthly Plan Valid For 2 Months",
+    "metadata": {
+      "type": "option",
+      "price": 40000,
+      "option_group": "data_bundle_mtn_2months",
+      "volume_of_data": "150GB",
+      "intent": "buy_data",
+      "name": "150GB 2-Month Plan Monthly Plan Valid For 2 Months"
+    }
+  },
+  {
+    "id": "mtn_480gb_other",
+    "name": "480GB 3-Month Plan Monthly Plan Valid For 3 Month",
+    "metadata": {
+      "type": "option",
+      "price": 90000,
+      "option_group": "data_bundle_mtn_other",
+      "volume_of_data": "480GB",
+      "intent": "buy_data",
+      "name": "480GB 3-Month Plan Monthly Plan Valid For 3 Month"
+    }
+  },
+  {
+    "id": "mtn_480gb_3months",
+    "name": "480GB Yearly Plan Valid For 90 Days",
+    "metadata": {
+      "type": "option",
+      "price": 90000,
+      "option_group": "data_bundle_mtn_3months",
+      "volume_of_data": "480GB",
+      "intent": "buy_data",
+      "name": "480GB Yearly Plan Valid For 90 Days"
+    }
+  },
+  {
+    "id": "airtel_1.2gb_other",
+    "name": "1.2GB Monthly Plan Valid For 30Day",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_airtel_other",
+      "volume_of_data": "1.2GB",
+      "intent": "buy_data",
+      "name": "1.2GB Monthly Plan Valid For 30Day"
+    }
+  },
+  {
+    "id": "airtel_1gb_other",
+    "name": "1GB SOCIAL MEDIA Daily Plan Valid For 3 Days",
+    "metadata": {
+      "type": "option",
+      "price": 300,
+      "option_group": "data_bundle_airtel_other",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB SOCIAL MEDIA Daily Plan Valid For 3 Days"
+    }
+  },
+  {
+    "id": "airtel_unknown_other",
+    "name": "200MB SOCIAL MEDIA Daily Plan Valid For 5 Days",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_airtel_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "200MB SOCIAL MEDIA Daily Plan Valid For 5 Days"
+    }
+  },
+  {
+    "id": "airtel_2gb_other",
+    "name": "2GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Day",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_airtel_other",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Day"
+    }
+  },
+  {
+    "id": "airtel_3gb_other",
+    "name": "3GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Day",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_airtel_other",
+      "volume_of_data": "3GB",
+      "intent": "buy_data",
+      "name": "3GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Day"
+    }
+  },
+  {
+    "id": "airtel_unknown_other",
+    "name": "500MB Weekly Plan Valid For 7Day",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_airtel_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "500MB Weekly Plan Valid For 7Day"
+    }
+  },
+  {
+    "id": "airtel_6gb_other",
+    "name": "6GB 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7Day",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_airtel_other",
+      "volume_of_data": "6GB",
+      "intent": "buy_data",
+      "name": "6GB 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7Day"
+    }
+  },
+  {
+    "id": "airtel_1.5gb_daily",
+    "name": "1.5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 600,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "1.5GB",
+      "intent": "buy_data",
+      "name": "1.5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "airtel_1.5gb_daily",
+    "name": "1.5GB Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 600,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "1.5GB",
+      "intent": "buy_data",
+      "name": "1.5GB Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "airtel_unknown_daily",
+    "name": "100MB Daily Plan Valid For 1Day",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "100MB Daily Plan Valid For 1Day"
+    }
+  },
+  {
+    "id": "airtel_1gb_daily",
+    "name": "1GB Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "airtel_unknown_daily",
+    "name": "200MB Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 200,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "200MB Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "airtel_unknown_daily",
+    "name": "250MB Daily Plan Valid For 1day",
+    "metadata": {
+      "type": "option",
+      "price": 50,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "250MB Daily Plan Valid For 1day"
+    }
+  },
+  {
+    "id": "airtel_2gb_daily",
+    "name": "2GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 750,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "airtel_unknown_daily",
+    "name": "300MB Daily Plan Valid For 2 days",
+    "metadata": {
+      "type": "option",
+      "price": 300,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "300MB Daily Plan Valid For 2 days"
+    }
+  },
+  {
+    "id": "airtel_3gb_daily",
+    "name": "3GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "3GB",
+      "intent": "buy_data",
+      "name": "3GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "airtel_5gb_daily",
+    "name": "5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "5GB",
+      "intent": "buy_data",
+      "name": "5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "airtel_unknown_daily",
+    "name": "Daily Plan_N75 75MB Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 75,
+      "option_group": "data_bundle_airtel_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Daily Plan_N75 75MB Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "airtel_1.5gb_weekly",
+    "name": "1.5GB SOCIAL MEDIA Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "1.5GB",
+      "intent": "buy_data",
+      "name": "1.5GB SOCIAL MEDIA Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_1.5gb_weekly",
+    "name": "1.5GB Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "1.5GB",
+      "intent": "buy_data",
+      "name": "1.5GB Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_10gb_weekly",
+    "name": "10GB 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "10GB",
+      "intent": "buy_data",
+      "name": "10GB 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_18gb_weekly",
+    "name": "18GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "18GB",
+      "intent": "buy_data",
+      "name": "18GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_1gb_weekly",
+    "name": "1GB Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 800,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_1.2gb_weekly",
+    "name": "20mins + 1.2GB + 5 SMS Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "1.2GB",
+      "intent": "buy_data",
+      "name": "20mins + 1.2GB + 5 SMS Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_3.5gb_weekly",
+    "name": "3.5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "3.5GB",
+      "intent": "buy_data",
+      "name": "3.5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_3.5gb_weekly",
+    "name": "3.5GB for 7Days Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "3.5GB",
+      "intent": "buy_data",
+      "name": "3.5GB for 7Days Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_5gb_weekly",
+    "name": "5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7 days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "5GB",
+      "intent": "buy_data",
+      "name": "5GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 7 days"
+    }
+  },
+  {
+    "id": "airtel_unknown_weekly",
+    "name": "Flexi_N500 10mins + 400MB + 5 SMS Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_airtel_weekly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Flexi_N500 10mins + 400MB + 5 SMS Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "airtel_100gb_monthly",
+    "name": "100GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 20000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "100GB",
+      "intent": "buy_data",
+      "name": "100GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "airtel_12gb_monthly",
+    "name": "100mins + 12GB + 5 SMS Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "12GB",
+      "intent": "buy_data",
+      "name": "100mins + 12GB + 5 SMS Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "airtel_10gb_monthly",
+    "name": "10GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 4000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "10GB",
+      "intent": "buy_data",
+      "name": "10GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "airtel_13gb_monthly",
+    "name": "13GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "13GB",
+      "intent": "buy_data",
+      "name": "13GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "airtel_160gb_monthly",
+    "name": "160GB Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 30000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "160GB",
+      "intent": "buy_data",
+      "name": "160GB Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "airtel_18gb_monthly",
+    "name": "18GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 6000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "18GB",
+      "intent": "buy_data",
+      "name": "18GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "airtel_210gb_monthly",
+    "name": "210GB Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 40000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "210GB",
+      "intent": "buy_data",
+      "name": "210GB Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "airtel_25gb_monthly",
+    "name": "25GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 8000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "25GB",
+      "intent": "buy_data",
+      "name": "25GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "airtel_2gb_monthly",
+    "name": "2GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30days"
+    }
+  },
+  {
+    "id": "airtel_35gb_monthly",
+    "name": "35GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 10000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "35GB",
+      "intent": "buy_data",
+      "name": "35GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "airtel_2.5gb_monthly",
+    "name": "40mins + 2.5GB + 5 SMS Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "2.5GB",
+      "intent": "buy_data",
+      "name": "40mins + 2.5GB + 5 SMS Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "airtel_4gb_monthly",
+    "name": "4GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "4GB",
+      "intent": "buy_data",
+      "name": "4GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Weekly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "airtel_60gb_monthly",
+    "name": "60GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 15000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "60GB",
+      "intent": "buy_data",
+      "name": "60GB + 2GB Youtube Night + 200MB (YT, IG & Tiktok) Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "airtel_8gb_monthly",
+    "name": "8GB for 30Days Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "8GB",
+      "intent": "buy_data",
+      "name": "8GB for 30Days Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "airtel_35gb_monthly",
+    "name": "MIFI_N10000. 35GB + 2 daily after 13GB is used up Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 10000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "35GB",
+      "intent": "buy_data",
+      "name": "MIFI_N10000. 35GB + 2 daily after 13GB is used up Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "airtel_13gb_monthly",
+    "name": "MIFI_N5000 13GB + 1GB daily after 13GB is used up Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "13GB",
+      "intent": "buy_data",
+      "name": "MIFI_N5000 13GB + 1GB daily after 13GB is used up Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "airtel_100gb_monthly",
+    "name": "ROUTER_UILTRA_20k 100GB + 2GB daily afer 100GB is Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 20000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "100GB",
+      "intent": "buy_data",
+      "name": "ROUTER_UILTRA_20k 100GB + 2GB daily afer 100GB is Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "airtel_unknown_monthly",
+    "name": "ROUTER_UNLIMITED_20MBPS_30days Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 30000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "ROUTER_UNLIMITED_20MBPS_30days Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "airtel_unknown_monthly",
+    "name": "ROUTER_UNLIMITED_60MBPS_30days Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 50000,
+      "option_group": "data_bundle_airtel_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "ROUTER_UNLIMITED_60MBPS_30days Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "airtel_300gb_3months",
+    "name": "300GB Quarterly Plan Valid For 90Days",
+    "metadata": {
+      "type": "option",
+      "price": 50000,
+      "option_group": "data_bundle_airtel_3months",
+      "volume_of_data": "300GB",
+      "intent": "buy_data",
+      "name": "300GB Quarterly Plan Valid For 90Days"
+    }
+  },
+  {
+    "id": "airtel_unknown_3months",
+    "name": "ROUTER_UNLIMITED_20MBPS_90days Monthly Plan Valid For 3 Months",
+    "metadata": {
+      "type": "option",
+      "price": 80000,
+      "option_group": "data_bundle_airtel_3months",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "ROUTER_UNLIMITED_20MBPS_90days Monthly Plan Valid For 3 Months"
+    }
+  },
+  {
+    "id": "airtel_unknown_3months",
+    "name": "ROUTER_UNLIMITED_60MBPS_90days Monthly Plan Valid For 3 Months",
+    "metadata": {
+      "type": "option",
+      "price": 135000,
+      "option_group": "data_bundle_airtel_3months",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "ROUTER_UNLIMITED_60MBPS_90days Monthly Plan Valid For 3 Months"
+    }
+  },
+  {
+    "id": "airtel_350gb_4months",
+    "name": "350GB Quarterly Plan Valid For 120Days",
+    "metadata": {
+      "type": "option",
+      "price": 60000,
+      "option_group": "data_bundle_airtel_4months",
+      "volume_of_data": "350GB",
+      "intent": "buy_data",
+      "name": "350GB Quarterly Plan Valid For 120Days"
+    }
+  },
+  {
+    "id": "airtel_650gb_yearly",
+    "name": "650GB Yearly Plan Valid For 365days",
+    "metadata": {
+      "type": "option",
+      "price": 100000,
+      "option_group": "data_bundle_airtel_yearly",
+      "volume_of_data": "650GB",
+      "intent": "buy_data",
+      "name": "650GB Yearly Plan Valid For 365days"
+    }
+  },
+  {
+    "id": "airtel_unknown_6months",
+    "name": "ROUTER_UNLIMITED_20MBPS_180days Monthly Plan Valid For 6 Months",
+    "metadata": {
+      "type": "option",
+      "price": 150000,
+      "option_group": "data_bundle_airtel_6months",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "ROUTER_UNLIMITED_20MBPS_180days Monthly Plan Valid For 6 Months"
+    }
+  },
+  {
+    "id": "glo_unknown_other",
+    "name": "1 GB Youtube bundle Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 250,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "1 GB Youtube bundle Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_other",
+    "name": "10 GB Camp-Boost_2000_Oneoff Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "10 GB Camp-Boost_2000_Oneoff Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_10.5gb_other",
+    "name": "10.5GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 4000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "10.5GB",
+      "intent": "buy_data",
+      "name": "10.5GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_105gb_other",
+    "name": "105GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 20000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "105GB",
+      "intent": "buy_data",
+      "name": "105GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_135gb_other",
+    "name": "135GB Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 25000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "135GB",
+      "intent": "buy_data",
+      "name": "135GB Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_14.5gb_other",
+    "name": "14.5GB + 2.5GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "14.5GB",
+      "intent": "buy_data",
+      "name": "14.5GB + 2.5GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_15gb_other",
+    "name": "15GB Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 3500,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "15GB",
+      "intent": "buy_data",
+      "name": "15GB Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "glo_165gb_other",
+    "name": "165GB GLOMEGA30000 Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 30000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "165GB",
+      "intent": "buy_data",
+      "name": "165GB GLOMEGA30000 Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_18.5gb_other",
+    "name": "18.5GB + 2GB NIght Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 6000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "18.5GB",
+      "intent": "buy_data",
+      "name": "18.5GB + 2GB NIght Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_2.6gb_other",
+    "name": "2.6GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "2.6GB",
+      "intent": "buy_data",
+      "name": "2.6GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_220gb_other",
+    "name": "220GB Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 40000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "220GB",
+      "intent": "buy_data",
+      "name": "220GB Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_26gb_other",
+    "name": "26GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 8000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "26GB",
+      "intent": "buy_data",
+      "name": "26GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_other",
+    "name": "3 GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 600,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "3 GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_3.25gb_other",
+    "name": "3.25GB + 3GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "3.25GB",
+      "intent": "buy_data",
+      "name": "3.25GB + 3GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_other",
+    "name": "3.5 Gb Social Plan Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "3.5 Gb Social Plan Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_30gb_other",
+    "name": "30GB Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "30GB",
+      "intent": "buy_data",
+      "name": "30GB Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "glo_32gb_other",
+    "name": "32GB Camp-Boost_5000_Oneoff Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "32GB",
+      "intent": "buy_data",
+      "name": "32GB Camp-Boost_5000_Oneoff Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_38gb_other",
+    "name": "38GB + 4GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 10000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "38GB",
+      "intent": "buy_data",
+      "name": "38GB + 4GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_4.25gb_other",
+    "name": "4.25GB + 3GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "4.25GB",
+      "intent": "buy_data",
+      "name": "4.25GB + 3GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_4.2gb_other",
+    "name": "4.2GB Camp-Boost_1000_Oneoff Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "4.2GB",
+      "intent": "buy_data",
+      "name": "4.2GB Camp-Boost_1000_Oneoff Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_45gb_other",
+    "name": "45GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 7000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "45GB",
+      "intent": "buy_data",
+      "name": "45GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_5.2gb_other",
+    "name": "5.2GB 2.2GB + 3GB Night Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "5.2GB",
+      "intent": "buy_data",
+      "name": "5.2GB 2.2GB + 3GB Night Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_62gb_other",
+    "name": "62GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 15000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "62GB",
+      "intent": "buy_data",
+      "name": "62GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_6gb_other",
+    "name": "6GB GLOTV_Max Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 3200,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "6GB",
+      "intent": "buy_data",
+      "name": "6GB GLOTV_Max Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_6gb_other",
+    "name": "6GB GLOTV_VOD_30Days Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1400,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "6GB",
+      "intent": "buy_data",
+      "name": "6GB GLOTV_VOD_30Days Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_8.5gb_other",
+    "name": "8.5GB +2GB Night Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "8.5GB",
+      "intent": "buy_data",
+      "name": "8.5GB +2GB Night Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_8gb_other",
+    "name": "8GB +2GB Night Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "8GB",
+      "intent": "buy_data",
+      "name": "8GB +2GB Night Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_12.5gb_other",
+    "name": "Collabo 12.5GB + 100Mins Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "12.5GB",
+      "intent": "buy_data",
+      "name": "Collabo 12.5GB + 100Mins Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_3gb_other",
+    "name": "Collabo 3GB + 40Mins Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "3GB",
+      "intent": "buy_data",
+      "name": "Collabo 3GB + 40Mins Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_4gb_other",
+    "name": "Collabo 4GB + 50Mins Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "4GB",
+      "intent": "buy_data",
+      "name": "Collabo 4GB + 50Mins Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_7.5gb_other",
+    "name": "Collabo 7.5GB + 60Mins Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "7.5GB",
+      "intent": "buy_data",
+      "name": "Collabo 7.5GB + 60Mins Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_other",
+    "name": "Router Unlimited 30k Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 29999,
+      "option_group": "data_bundle_glo_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Router Unlimited 30k Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_1.55gb_daily",
+    "name": "1.55GB + 2GB Night Daily Plan Valid For 2 days",
+    "metadata": {
+      "type": "option",
+      "price": 600,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "1.55GB",
+      "intent": "buy_data",
+      "name": "1.55GB + 2GB Night Daily Plan Valid For 2 days"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "120MB + 5MB Night Daily Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "120MB + 5MB Night Daily Plan Valid For 1 Day"
+    }
+  },
+  {
+    "id": "glo_1gb_daily",
+    "name": "1GB Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 350,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "glo_2.5gb_daily",
+    "name": "2.5GB Weekend500 Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "2.5GB",
+      "intent": "buy_data",
+      "name": "2.5GB Weekend500 Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "210MB + 25MB Night Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 200,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "210MB + 25MB Night Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "245 Mb Camp-Boost_100_Oneoff Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "245 Mb Camp-Boost_100_Oneoff Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "250MB + 25MB Night Daily Plan Valid For 2 Day",
+    "metadata": {
+      "type": "option",
+      "price": 200,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "250MB + 25MB Night Daily Plan Valid For 2 Day"
+    }
+  },
+  {
+    "id": "glo_2gb_daily",
+    "name": "2GB Special 500 Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB Special 500 Plan Valid For 1 Day"
+    }
+  },
+  {
+    "id": "glo_2gb_daily",
+    "name": "2GB. 1GB + 1GB Night Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB. 1GB + 1GB Night Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "glo_3.1gb_daily",
+    "name": "3.1GB + 2GB night Weekly Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "3.1GB",
+      "intent": "buy_data",
+      "name": "3.1GB + 2GB night Weekly Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "300 Mb Social Plan Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "300 Mb Social Plan Plan Valid For 1 Day"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "45MB Daily Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 50,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "45MB Daily Plan Valid For 1 Day"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "525 mb Camp-Boost_200_Oneoff Daily Plan Valid For 2 Days",
+    "metadata": {
+      "type": "option",
+      "price": 200,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "525 mb Camp-Boost_200_Oneoff Daily Plan Valid For 2 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "8.75MB Daily Plan Valid For 2 days 2 (Sat & Sun)",
+    "metadata": {
+      "type": "option",
+      "price": 200,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "8.75MB Daily Plan Valid For 2 days 2 (Sat & Sun)"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "Night_N120_Oneoff. 750MB Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 120,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Night_N120_Oneoff. 750MB Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "glo_unknown_daily",
+    "name": "Night_N60_Oneoff 350MB Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 60,
+      "option_group": "data_bundle_glo_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Night_N60_Oneoff 350MB Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "glo_1.1gb_weekly",
+    "name": "1.1GB Weekly Plan Valid For 14 Days",
+    "metadata": {
+      "type": "option",
+      "price": 750,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "1.1GB",
+      "intent": "buy_data",
+      "name": "1.1GB Weekly Plan Valid For 14 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_weekly",
+    "name": "1.5 Gb Social Plan Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "1.5 Gb Social Plan Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_2.1gb_weekly",
+    "name": "2.1GB Camp-Boost_500_Oneoff Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "2.1GB",
+      "intent": "buy_data",
+      "name": "2.1GB Camp-Boost_500_Oneoff Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_24gb_weekly",
+    "name": "24GB 22GB + 2GB Night Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "24GB",
+      "intent": "buy_data",
+      "name": "24GB 22GB + 2GB Night Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_2gb_weekly",
+    "name": "2GB GLOTV_Lite Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 900,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB GLOTV_Lite Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_2gb_weekly",
+    "name": "2GB GLOTV_VOD_7Days Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 450,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB GLOTV_VOD_7Days Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_3.7gb_weekly",
+    "name": "3.7GB 1.7GB + 2GB Night Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "3.7GB",
+      "intent": "buy_data",
+      "name": "3.7GB 1.7GB + 2GB Night Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_3.9gb_weekly",
+    "name": "3.9GB + 2GB Night Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "3.9GB",
+      "intent": "buy_data",
+      "name": "3.9GB + 2GB Night Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_1gb_weekly",
+    "name": "550MB + 1GB Night Daily Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "550MB + 1GB Night Daily Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_6gb_weekly",
+    "name": "6GB Special Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "6GB",
+      "intent": "buy_data",
+      "name": "6GB Special Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_9gb_weekly",
+    "name": "9GB 6.5GB + 2.5GB Night Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "9GB",
+      "intent": "buy_data",
+      "name": "9GB 6.5GB + 2.5GB Night Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_1.25gb_weekly",
+    "name": "Collabo 1.25GB + 20Mins Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "1.25GB",
+      "intent": "buy_data",
+      "name": "Collabo 1.25GB + 20Mins Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_1.85gb_weekly",
+    "name": "Collabo 1.85GB + 30Mins Weekly Plan Valid For 14 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "1.85GB",
+      "intent": "buy_data",
+      "name": "Collabo 1.85GB + 30Mins Weekly Plan Valid For 14 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_weekly",
+    "name": "Collabo 450 MB + 10 Mins Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Collabo 450 MB + 10 Mins Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_weekly",
+    "name": "Social_N100_Oneoff 335MB Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_glo_weekly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Social_N100_Oneoff 335MB Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_monthly",
+    "name": "1 GB Youtube bundle Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 250,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "1 GB Youtube bundle Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_monthly",
+    "name": "10 GB Camp-Boost_2000_Oneoff Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "10 GB Camp-Boost_2000_Oneoff Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_10.5gb_monthly",
+    "name": "10.5GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 4000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "10.5GB",
+      "intent": "buy_data",
+      "name": "10.5GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_105gb_monthly",
+    "name": "105GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 20000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "105GB",
+      "intent": "buy_data",
+      "name": "105GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_135gb_monthly",
+    "name": "135GB Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 25000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "135GB",
+      "intent": "buy_data",
+      "name": "135GB Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_14.5gb_monthly",
+    "name": "14.5GB + 2.5GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "14.5GB",
+      "intent": "buy_data",
+      "name": "14.5GB + 2.5GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_15gb_monthly",
+    "name": "15GB Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 3500,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "15GB",
+      "intent": "buy_data",
+      "name": "15GB Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "glo_165gb_monthly",
+    "name": "165GB GLOMEGA30000 Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 30000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "165GB",
+      "intent": "buy_data",
+      "name": "165GB GLOMEGA30000 Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_18.5gb_monthly",
+    "name": "18.5GB + 2GB NIght Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 6000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "18.5GB",
+      "intent": "buy_data",
+      "name": "18.5GB + 2GB NIght Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_2.6gb_monthly",
+    "name": "2.6GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "2.6GB",
+      "intent": "buy_data",
+      "name": "2.6GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_220gb_monthly",
+    "name": "220GB Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 40000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "220GB",
+      "intent": "buy_data",
+      "name": "220GB Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_26gb_monthly",
+    "name": "26GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 8000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "26GB",
+      "intent": "buy_data",
+      "name": "26GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_monthly",
+    "name": "3 GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 600,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "3 GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_3.25gb_monthly",
+    "name": "3.25GB + 3GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "3.25GB",
+      "intent": "buy_data",
+      "name": "3.25GB + 3GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_monthly",
+    "name": "3.5 Gb Social Plan Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "3.5 Gb Social Plan Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_30gb_monthly",
+    "name": "30GB Monthly Plan Valid For 30Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "30GB",
+      "intent": "buy_data",
+      "name": "30GB Monthly Plan Valid For 30Days"
+    }
+  },
+  {
+    "id": "glo_32gb_monthly",
+    "name": "32GB Camp-Boost_5000_Oneoff Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "32GB",
+      "intent": "buy_data",
+      "name": "32GB Camp-Boost_5000_Oneoff Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_38gb_monthly",
+    "name": "38GB + 4GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 10000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "38GB",
+      "intent": "buy_data",
+      "name": "38GB + 4GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_4.25gb_monthly",
+    "name": "4.25GB + 3GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "4.25GB",
+      "intent": "buy_data",
+      "name": "4.25GB + 3GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_4.2gb_monthly",
+    "name": "4.2GB Camp-Boost_1000_Oneoff Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "4.2GB",
+      "intent": "buy_data",
+      "name": "4.2GB Camp-Boost_1000_Oneoff Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_45gb_monthly",
+    "name": "45GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 7000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "45GB",
+      "intent": "buy_data",
+      "name": "45GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_5.2gb_monthly",
+    "name": "5.2GB 2.2GB + 3GB Night Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "5.2GB",
+      "intent": "buy_data",
+      "name": "5.2GB 2.2GB + 3GB Night Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_62gb_monthly",
+    "name": "62GB + 2GB Night Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 15000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "62GB",
+      "intent": "buy_data",
+      "name": "62GB + 2GB Night Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_6gb_monthly",
+    "name": "6GB GLOTV_Max Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 3200,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "6GB",
+      "intent": "buy_data",
+      "name": "6GB GLOTV_Max Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_6gb_monthly",
+    "name": "6GB GLOTV_VOD_30Days Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1400,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "6GB",
+      "intent": "buy_data",
+      "name": "6GB GLOTV_VOD_30Days Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_8.5gb_monthly",
+    "name": "8.5GB +2GB Night Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "8.5GB",
+      "intent": "buy_data",
+      "name": "8.5GB +2GB Night Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_8gb_monthly",
+    "name": "8GB +2GB Night Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "8GB",
+      "intent": "buy_data",
+      "name": "8GB +2GB Night Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_12.5gb_monthly",
+    "name": "Collabo 12.5GB + 100Mins Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "12.5GB",
+      "intent": "buy_data",
+      "name": "Collabo 12.5GB + 100Mins Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_3gb_monthly",
+    "name": "Collabo 3GB + 40Mins Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "3GB",
+      "intent": "buy_data",
+      "name": "Collabo 3GB + 40Mins Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "glo_4gb_monthly",
+    "name": "Collabo 4GB + 50Mins Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "4GB",
+      "intent": "buy_data",
+      "name": "Collabo 4GB + 50Mins Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_7.5gb_monthly",
+    "name": "Collabo 7.5GB + 60Mins Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "7.5GB",
+      "intent": "buy_data",
+      "name": "Collabo 7.5GB + 60Mins Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_monthly",
+    "name": "Router Unlimited 30k Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 29999,
+      "option_group": "data_bundle_glo_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Router Unlimited 30k Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "glo_355gb_3months",
+    "name": "355GB GLOMEGA60000 Plan Valid For 90 Days",
+    "metadata": {
+      "type": "option",
+      "price": 60000,
+      "option_group": "data_bundle_glo_3months",
+      "volume_of_data": "355GB",
+      "intent": "buy_data",
+      "name": "355GB GLOMEGA60000 Plan Valid For 90 Days"
+    }
+  },
+  {
+    "id": "glo_475gb_3months",
+    "name": "475GB GLOMEGA75000 Plan Valid For 90 Days",
+    "metadata": {
+      "type": "option",
+      "price": 75000,
+      "option_group": "data_bundle_glo_3months",
+      "volume_of_data": "475GB",
+      "intent": "buy_data",
+      "name": "475GB GLOMEGA75000 Plan Valid For 90 Days"
+    }
+  },
+  {
+    "id": "glo_unknown_3months",
+    "name": "Router Unlimited 75k Monthly Plan Valid For 90 Days",
+    "metadata": {
+      "type": "option",
+      "price": 74999,
+      "option_group": "data_bundle_glo_3months",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "Router Unlimited 75k Monthly Plan Valid For 90 Days"
+    }
+  },
+  {
+    "id": "glo_1000gb_yearly",
+    "name": "1000GB Yearly Plan Valid For 365 Days",
+    "metadata": {
+      "type": "option",
+      "price": 150000,
+      "option_group": "data_bundle_glo_yearly",
+      "volume_of_data": "1000GB",
+      "intent": "buy_data",
+      "name": "1000GB Yearly Plan Valid For 365 Days"
+    }
+  },
+  {
+    "id": "9mobile_11.4gb_monthly",
+    "name": "11.4GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 5000,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "11.4GB",
+      "intent": "buy_data",
+      "name": "11.4GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "9mobile_2.3gb_monthly",
+    "name": "2.3GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1200,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "2.3GB",
+      "intent": "buy_data",
+      "name": "2.3GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "9mobile_2gb_monthly",
+    "name": "2GB (2GB Night) Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1000,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "2GB",
+      "intent": "buy_data",
+      "name": "2GB (2GB Night) Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "9mobile_unknown_monthly",
+    "name": "35 GB Data Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 7000,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "35 GB Data Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "9mobile_4.5gb_monthly",
+    "name": "4.5GB Monthly Plan Valid For 30 days",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "4.5GB",
+      "intent": "buy_data",
+      "name": "4.5GB Monthly Plan Valid For 30 days"
+    }
+  },
+  {
+    "id": "9mobile_5.3gb_monthly",
+    "name": "5.3GB Monthly Plan Valid For 1 Month",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "5.3GB",
+      "intent": "buy_data",
+      "name": "5.3GB Monthly Plan Valid For 1 Month"
+    }
+  },
+  {
+    "id": "9mobile_6.2gb_monthly",
+    "name": "6.2GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 3000,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "6.2GB",
+      "intent": "buy_data",
+      "name": "6.2GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "9mobile_8.4gb_monthly",
+    "name": "8.4GB Monthly Plan Valid For 30 Days",
+    "metadata": {
+      "type": "option",
+      "price": 4000,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "8.4GB",
+      "intent": "buy_data",
+      "name": "8.4GB Monthly Plan Valid For 30 Days"
+    }
+  },
+  {
+    "id": "9mobile_9.5gb_monthly",
+    "name": "9.5GB (5.5GB+4BG night) Monthly Plan Valid For 30 days",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "data_bundle_9mobile_monthly",
+      "volume_of_data": "9.5GB",
+      "intent": "buy_data",
+      "name": "9.5GB (5.5GB+4BG night) Monthly Plan Valid For 30 days"
+    }
+  },
+  {
+    "id": "9mobile_unknown_other",
+    "name": "150MB + 100m (night) Daily Plan Valid For 3 days",
+    "metadata": {
+      "type": "option",
+      "price": 150,
+      "option_group": "data_bundle_9mobile_other",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "150MB + 100m (night) Daily Plan Valid For 3 days"
+    }
+  },
+  {
+    "id": "9mobile_3.5gb_weekly",
+    "name": "3.5GB Weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 1500,
+      "option_group": "data_bundle_9mobile_weekly",
+      "volume_of_data": "3.5GB",
+      "intent": "buy_data",
+      "name": "3.5GB Weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "9mobile_unknown_weekly",
+    "name": "650+100MB social weekly Plan Valid For 7 Days",
+    "metadata": {
+      "type": "option",
+      "price": 500,
+      "option_group": "data_bundle_9mobile_weekly",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "650+100MB social weekly Plan Valid For 7 Days"
+    }
+  },
+  {
+    "id": "9mobile_1gb_daily",
+    "name": "1GB Daily Plan Valid For 1 day",
+    "metadata": {
+      "type": "option",
+      "price": 300,
+      "option_group": "data_bundle_9mobile_daily",
+      "volume_of_data": "1GB",
+      "intent": "buy_data",
+      "name": "1GB Daily Plan Valid For 1 day"
+    }
+  },
+  {
+    "id": "9mobile_unknown_daily",
+    "name": "250MB Daily Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 200,
+      "option_group": "data_bundle_9mobile_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "250MB Daily Plan Valid For 1 Day"
+    }
+  },
+  {
+    "id": "9mobile_unknown_daily",
+    "name": "40MB Daily Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 50,
+      "option_group": "data_bundle_9mobile_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "40MB Daily Plan Valid For 1 Day"
+    }
+  },
+  {
+    "id": "9mobile_unknown_daily",
+    "name": "85MB+50m social Daily Plan Valid For 1 Day",
+    "metadata": {
+      "type": "option",
+      "price": 100,
+      "option_group": "data_bundle_9mobile_daily",
+      "volume_of_data": "unknown",
+      "intent": "buy_data",
+      "name": "85MB+50m social Daily Plan Valid For 1 Day"
+    }
+  }
+]
+

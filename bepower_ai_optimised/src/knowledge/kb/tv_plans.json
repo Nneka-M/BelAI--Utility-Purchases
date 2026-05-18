@@ -1,0 +1,343 @@
+[
+  {
+    "id": "gotv_gotv_jinja_valid_for_1_month",
+    "name": "GOtv Jinja valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 3900,
+      "option_group": "tv_gotv",
+      "intent": "buy_cable",
+      "name": "GOtv Jinja valid for 1 month"
+    }
+  },
+  {
+    "id": "gotv_gotv_jolli_valid_for_1_month",
+    "name": "GOtv Jolli valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 5800,
+      "option_group": "tv_gotv",
+      "intent": "buy_cable",
+      "name": "GOtv Jolli valid for 1 month"
+    }
+  },
+  {
+    "id": "gotv_gotv_max_valid_for_1_month",
+    "name": "GOtv Max valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 8500,
+      "option_group": "tv_gotv",
+      "intent": "buy_cable",
+      "name": "GOtv Max valid for 1 month"
+    }
+  },
+  {
+    "id": "gotv_gotv_smallie-monthly_valid_for_1_month",
+    "name": "GOtv Smallie-monthly valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 1900,
+      "option_group": "tv_gotv",
+      "intent": "buy_cable",
+      "name": "GOtv Smallie-monthly valid for 1 month"
+    }
+  },
+  {
+    "id": "gotv_gotv_supa_valid_for_1_month",
+    "name": "GOtv Supa valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 11400,
+      "option_group": "tv_gotv",
+      "intent": "buy_cable",
+      "name": "GOtv Supa valid for 1 month"
+    }
+  },
+  {
+    "id": "gotv_gotv_supa_plus_bouquet_valid_for_1_month",
+    "name": "GOtv Supa Plus Bouquet valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 16800,
+      "option_group": "tv_gotv",
+      "intent": "buy_cable",
+      "name": "GOtv Supa Plus Bouquet valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_compact_plus_valid_for_1_month",
+    "name": "DStv Compact Plus valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 30000,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Compact Plus valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_compact_valid_for_1_month",
+    "name": "DStv Compact valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 19000,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Compact valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_padi_valid_for_1_month",
+    "name": "DStv Padi valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 4400,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Padi valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_yanga_valid_for_1_month",
+    "name": "DStv Yanga valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 6000,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Yanga valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_confam_valid_for_1_month",
+    "name": "DStv Confam valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 11000,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Confam valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_premium_+_french_valid_for_1_month",
+    "name": "DStv Premium + French valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 69000,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Premium + French valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_premium_w/afr_+_asian_bouquet_e36_valid_for_1_month",
+    "name": "DStv Premium W/Afr + Asian Bouquet E36 valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 50500,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Premium W/Afr + Asian Bouquet E36 valid for 1 month"
+    }
+  },
+  {
+    "id": "dstv_dstv_premium_valid_for_1_month",
+    "name": "DStv Premium valid for 1 month",
+    "metadata": {
+      "type": "option",
+      "price": 44500,
+      "option_group": "tv_dstv",
+      "intent": "buy_cable",
+      "name": "DStv Premium valid for 1 month"
+    }
+  },
+  {
+    "id": "startimes_basic_(antenna)_-_monthly",
+    "name": "Basic (Antenna) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 4000,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Basic (Antenna) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_basic_(antenna)_-_weekly",
+    "name": "Basic (Antenna) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 1400,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Basic (Antenna) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_basic_(dish)_-_monthly",
+    "name": "Basic (Dish) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 5100,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Basic (Dish) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_basic_(dish)_-_weekly",
+    "name": "Basic (Dish) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 1700,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Basic (Dish) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_nova_(antenna)_-_monthly",
+    "name": "Nova (Antenna) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 2100,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Nova (Antenna) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_nova_(antenna)_-_weekly",
+    "name": "Nova (Antenna) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 700,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Nova (Antenna) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_nova_(dish)_-_monthly",
+    "name": "Nova (Dish) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 2100,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Nova (Dish) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_nova_(dish)_-_weekly",
+    "name": "Nova (Dish) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 700,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Nova (Dish) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_classic_(antenna)_-_monthly",
+    "name": "Classic (Antenna) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 6000,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Classic (Antenna) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_classic_(antenna)_-_weekly",
+    "name": "Classic (Antenna) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 2000,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Classic (Antenna) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_classic_(dish)_-_monthly",
+    "name": "Classic (Dish) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 7400,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Classic (Dish) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_classic_(dish)_-_weekly",
+    "name": "Classic (Dish) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 2500,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Classic (Dish) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_super_(antenna)_-_monthly",
+    "name": "Super (Antenna) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 9500,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Super (Antenna) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_super_(antenna)_-_weekly",
+    "name": "Super (Antenna) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 3200,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Super (Antenna) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_super_(dish)_-_monthly",
+    "name": "Super (Dish) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 9800,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Super (Dish) - Monthly"
+    }
+  },
+  {
+    "id": "startimes_super_(dish)_-_weekly",
+    "name": "Super (Dish) - Weekly",
+    "metadata": {
+      "type": "option",
+      "price": 3300,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Super (Dish) - Weekly"
+    }
+  },
+  {
+    "id": "startimes_startimes_chinese_(dish)_-_monthly",
+    "name": "Startimes Chinese (Dish) - Monthly",
+    "metadata": {
+      "type": "option",
+      "price": 21000,
+      "option_group": "tv_startimes",
+      "intent": "buy_cable",
+      "name": "Startimes Chinese (Dish) - Monthly"
+    }
+  }
+]

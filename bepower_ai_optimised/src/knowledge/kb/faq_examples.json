@@ -1,0 +1,90 @@
+[
+{
+    "id": "faq_what_is_belpower",
+    "type": "faq",
+    "intent": "faq",
+    "question": "what is belpower",
+    "response_template": "BelPower is a utility payment platform that allows you to easily purchase airtime, data bundles, electricity tokens, and cable TV subscriptions all in one place.",
+    "keywords": ["what is belpower", "about belpower", "belpower platform"]
+},
+{
+    "id": "faq_available_utilities",
+    "type": "faq",
+    "intent": "faq",
+    "question": "what can i buy on belpower",
+    "response_template": "On BelPower, you can purchase: Airtime for all networks, Data bundles (daily, weekly, monthly plans), Electricity tokens for all DISCOs, and Cable TV subscriptions (DStv, GOtv, Startimes).",
+    "keywords": ["what can i buy", "available services", "utilities", "services"]
+},
+{
+    "id": "faq_token_not_received",
+    "type": "faq",
+    "intent": "faq",
+    "question": "my electricity token didn't come",
+    "response_template": "If your electricity token hasn't arrived after payment, please contact our support team immediately. Email: support@belsoftsystems.com or WhatsApp: +234 701 709 7337. We're available 24/7 to resolve this for you.",
+    "keywords": ["token not received", "didn't get token", "payment made no token", "token missing"]
+},
+{
+    "id": "faq_wallet_feature",
+    "type": "faq",
+    "intent": "faq",
+    "question": "what is the wallet",
+    "response_template": "The BelPower Wallet makes purchasing utilities easier! You can fund your wallet and use it for quick payments. Plus, you can schedule recurring purchases (weekly, monthly, etc.) for utilities like electricity and data bundles.",
+    "keywords": ["wallet", "fund wallet", "schedule payments", "recurring payments"]
+},
+{
+    "id": "faq_schedule_purchases",
+    "type": "faq",
+    "intent": "faq",
+    "question": "can i schedule purchases",
+    "response_template": "Yes! With the BelPower Wallet, you can schedule recurring purchases for utilities. Set up weekly, monthly, or custom schedules for electricity, data, and other services.",
+    "keywords": ["schedule", "recurring", "automatic payment", "auto purchase"]
+},
+{
+    "id": "faq_customer_support",
+    "type": "faq",
+    "intent": "faq",
+    "question": "how do i contact support",
+    "response_template": "You can reach our customer support team 24/7 via Email: support@belsoftsystems.com or WhatsApp: +234 707 311 2239. We're here to help!",
+    "keywords": ["contact support", "customer service", "help", "support number", "support email"]
+},
+{
+    "id": "faq_payment_methods",
+    "type": "faq",
+    "intent": "faq",
+    "question": "how can i pay",
+    "response_template": "You can pay using your BelPower Wallet or directly with your debit/credit card. The wallet option is faster and allows you to schedule recurring payments.",
+    "keywords": ["payment method", "how to pay", "payment options"]
+},
+{
+    "id": "faq_how_to_buy_airtime",
+    "type": "faq",
+    "intent": "faq",
+    "question": "how do i buy airtime",
+    "response_template": "To buy airtime: 1) Select your network provider (MTN, Airtel, Glo, or 9mobile), 2) Enter the phone number, 3) Enter the amount, 4) Choose payment method (Wallet or Card). It's that simple!",
+    "keywords": ["how to buy airtime", "purchase airtime", "airtime process"]
+},
+{
+    "id": "faq_how_to_buy_data",
+    "type": "faq",
+    "intent": "faq",
+    "question": "how do i buy data",
+    "response_template": "To buy data: 1) Select your network provider, 2) Choose a data category (daily, weekly, monthly, etc.), 3) Select your preferred data bundle, 4) Enter the phone number, 5) Choose payment method. Done!",
+    "keywords": ["how to buy data", "purchase data", "data bundle process"]
+},
+{
+    "id": "faq_how_to_buy_electricity",
+    "type": "faq",
+    "intent": "faq",
+    "question": "how do i buy electricity",
+    "response_template": "To buy electricity: 1) Select your meter type (prepaid or postpaid), 2) Choose your distribution company (DISCO), 3) Enter your meter number, 4) Enter the amount, 5) Choose payment method. Your token will be sent immediately your payment is confirmed!",
+    "keywords": ["how to buy electricity", "purchase electricity", "buy light", "electricity process"]
+},
+{
+    "id": "faq_how_to_buy_cable_tv",
+    "type": "faq",
+    "intent": "faq",
+    "question": "how do i pay for cable tv",
+    "response_template": "To pay for cable TV: 1) Select your TV provider (DStv, GOtv, or Startimes), 2) Choose your subscription plan, 3) Enter your smart card number, 4) Choose payment method. Your subscription will be activated instantly!",
+    "keywords": ["how to buy cable", "pay for tv", "cable tv process", "dstv gotv startimes"]
+}
+]
