@@ -56,6 +56,10 @@ from src.db.transaction_store import TransactionStore
 from src.db.turn_writer import TurnWriter
 from src.validation.validators import validate_slot
 from src.integrations.backend import BackendAPI
+from src.api.ui_components import (
+    UIComponent, build_option_select, build_category_select,
+    build_receipt, build_confirm_buttons,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -91,8 +95,9 @@ class TurnResult:
     response_text:      str
     intent:             str
     transaction_status: str
-    requires_payment:   bool = False   # true when tx is confirmed, awaiting payment
+    requires_payment:   bool = False
     error:              bool = False
+    ui_component:       Optional[UIComponent] = None
     debug: dict         = field(default_factory=dict)
 
 
@@ -344,6 +349,15 @@ class Orchestrator:
 
         # ── Step 16: Return result ────────────────────────────────────────────
         tx_status = active_tx["status"] if active_tx else "idle"
+
+        # Build UI component based on current state + RAG results
+        ui = self._build_ui_component(
+            intent=llm_result.intent,
+            rag_context=rag_context,
+            slot_state=slot_state,
+            tx_status=tx_status,
+        )
+
         return TurnResult(
             session_id=session_id,
             transaction_id=active_tx["transaction_id"] if active_tx else None,
@@ -351,6 +365,7 @@ class Orchestrator:
             intent=llm_result.intent,
             transaction_status=tx_status,
             requires_payment=(tx_status == "confirming"),
+            ui_component=ui,
             debug={
                 "context_summary": built.context_summary,
                 "latency_ms":      llm_result.latency_ms,
@@ -978,6 +993,246 @@ class Orchestrator:
                 "pending":  [],
                 "failed_validation": [],
             }),
+        )
+
+    # ── UI component builder ──────────────────────────────────────────────────
+
+    def _build_ui_component(
+        self,
+        intent:       str,
+        rag_context:  object,
+        slot_state:   Optional[SlotState],
+        tx_status:    str,
+    ) -> Optional[UIComponent]:
+        """
+        Decide which UI component (if any) to attach to this response.
+        Called just before returning TurnResult.
+
+        Rules:
+          - confirming status → receipt + confirm buttons
+          - RAG results present + intent needs selection → option/category select
+          - everything else → None (plain text response)
+        """
+        if tx_status == "confirming" and slot_state:
+            return build_receipt(intent, slot_state.slots)
+
+        if not rag_context or rag_context.is_empty():
+            return None
+
+        slots = slot_state.slots if slot_state else {}
+
+        # ── Cable TV ──────────────────────────────────────────────────────────
+        if intent == "buy_cable":
+            provider = slots.get("provider", {}).get("value")
+            if not provider:
+                return build_option_select(
+                    title="Choose your TV provider",
+                    slot_target="provider",
+                    results=rag_context.results,
+                )
+            return build_option_select(
+                title=f"Choose a {provider} plan",
+                slot_target="bouquet_id",
+                results=rag_context.results,
+                subtitle="Select a subscription plan",
+            )
+
+        # ── Data bundles ──────────────────────────────────────────────────────
+        if intent == "buy_data":
+            category = slots.get("bundle_category", {}).get("value")
+            if not category:
+                return build_category_select(
+                    title="Choose a bundle duration",
+                    slot_target="bundle_category",
+                    results=rag_context.results,
+                )
+            return build_option_select(
+                title=f"{category.title()} data bundles",
+                slot_target="bundle_id",
+                results=rag_context.results,
+                subtitle="Select a bundle",
+            )
+
+        # ── Electricity — DISCO list ──────────────────────────────────────────
+        if intent == "buy_electricity":
+            disco = slots.get("disco", {}).get("value")
+            if not disco and rag_context.results:
+                return build_option_select(
+                    title="Choose your electricity provider",
+                    slot_target="disco",
+                    results=rag_context.results,
+                )
+
+        return None
+
+    # ── Handle structured selection (click, not free text) ────────────────────
+
+    async def handle_selection(
+        self,
+        option_id:    str,
+        option_type:  str,
+        session_id:   str,
+        user_id:      Optional[str] = None,
+    ) -> TurnResult:
+        """
+        Fast path for when the user clicks an option card instead of typing.
+        Writes the slot directly — no Gemini call needed.
+        Returns the next prompt (what to collect next or the receipt).
+        """
+        try:
+            return await self._process_selection(option_id, option_type, session_id, user_id)
+        except Exception as e:
+            logger.exception(f"Error in handle_selection: {e}")
+            return TurnResult(
+                session_id=session_id,
+                transaction_id=None,
+                response_text="Something went wrong. Please try again.",
+                intent="unknown",
+                transaction_status="idle",
+                error=True,
+            )
+
+    async def _process_selection(
+        self,
+        option_id:   str,
+        option_type: str,
+        session_id:  str,
+        user_id:     Optional[str],
+    ) -> TurnResult:
+        # Load active transaction
+        session, _ = await self._resolve_session(session_id, user_id)
+        active_tx   = await self.transaction_store.get_active(session_id)
+        slot_state  = self._load_slot_state(active_tx)
+
+        if not active_tx or not slot_state:
+            return TurnResult(
+                session_id=session_id,
+                transaction_id=None,
+                response_text="I lost track of your session. Could you start again?",
+                intent="unknown",
+                transaction_status="idle",
+                error=True,
+            )
+
+        intent = active_tx["intent"]
+
+        # ── Map option_type to slot_name ──────────────────────────────────────
+        slot_map = {
+            "provider":        "provider",
+            "bouquet":         "bouquet_id",
+            "bundle_category": "bundle_category",
+            "bundle":          "bundle_id",
+            "disco":           "disco",
+            "network":         "network",
+        }
+        slot_name = slot_map.get(option_type)
+        if not slot_name:
+            logger.warning(f"Unknown option_type '{option_type}'")
+            return TurnResult(
+                session_id=session_id,
+                transaction_id=active_tx["transaction_id"],
+                response_text="I didn't recognise that selection. Please try again.",
+                intent=intent,
+                transaction_status=active_tx["status"],
+                error=True,
+            )
+
+        # ── Write slot directly ───────────────────────────────────────────────
+        slot_state.slots[slot_name] = {
+            "value":          option_id,
+            "status":         "confirmed",
+            "source":         "user_selection",   # distinguishes click from type
+            "user_confirmed": True,
+            "attempts":       1,
+            "validation":     None,
+        }
+
+        # Recompute meta
+        required = slot_state.slots_meta.get("required", [])
+        filled   = [s for s in required if slot_state.slots.get(s, {}).get("value")]
+        pending  = [s for s in required if s not in filled]
+        slot_state.slots_meta["filled"]  = filled
+        slot_state.slots_meta["pending"] = pending
+
+        await self.transaction_store.update_slots(
+            transaction_id=active_tx["transaction_id"],
+            intent=intent,
+            slots=slot_state.slots,
+            slots_meta=slot_state.slots_meta,
+        )
+
+        # ── Decide what happens next ──────────────────────────────────────────
+        # If there are still pending slots that need RAG (next selection step)
+        # fetch them immediately so the response includes the next component.
+        rag_context = None
+        next_response = ""
+
+        if pending:
+            # Check if next pending slot needs a RAG-backed selector
+            rag_needed_slots = {"bundle_id", "bouquet_id", "bundle_category", "disco"}
+            next_slot = pending[0]
+
+            if next_slot in rag_needed_slots:
+                rag_context = await self._fetch_rag(intent, slot_state)
+
+            # Ask Gemini what to say next (short call — just needs the response text)
+            session_ctx = SessionContext(
+                session_id=session_id,
+                user_id=user_id,
+                transaction_id=active_tx["transaction_id"],
+                transaction_status="active",
+                active_intent=intent,
+                slot_state=slot_state,
+                history=[],
+            )
+            built = build_prompt(
+                user_message=f"[user selected {option_type}: {option_id}]",
+                session_ctx=session_ctx,
+                rag_context=rag_context,
+            )
+            llm_result = self.client.call(
+                system_instruction=built.system_instruction,
+                contents=built.contents,
+                context_summary=f"post-selection {option_type}={option_id}",
+            )
+            if isinstance(llm_result, GeminiError):
+                llm_result = build_fallback_response(llm_result)
+            next_response = llm_result.response
+
+        else:
+            # All slots filled — advance to confirming
+            await self.transaction_store.update_status(
+                active_tx["transaction_id"], "confirming"
+            )
+            active_tx["status"] = "confirming"
+            next_response = "Here's your order summary. Please confirm to proceed."
+
+        # Build UI component for the next step
+        ui = self._build_ui_component(
+            intent=intent,
+            rag_context=rag_context,
+            slot_state=slot_state,
+            tx_status=active_tx["status"],
+        )
+
+        # Write turn
+        await self._write_turn(
+            session_id=session_id,
+            transaction_id=active_tx["transaction_id"],
+            user_message=f"[selected: {option_type}={option_id}]",
+            bot_response=next_response,
+            gemini_response=None,
+        )
+        await self.session_store.touch(session_id)
+
+        return TurnResult(
+            session_id=session_id,
+            transaction_id=active_tx["transaction_id"],
+            response_text=next_response,
+            intent=intent,
+            transaction_status=active_tx["status"],
+            requires_payment=(active_tx["status"] == "confirming"),
+            ui_component=ui,
         )
 
 

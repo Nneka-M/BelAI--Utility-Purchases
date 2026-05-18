@@ -29,6 +29,7 @@ from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from src.core.orchestrator import orchestrator
+from src.api.ui_components import UIComponent
 from src.db.postgres import create_tables, close_pool, get_pool
 from src.db.session_store import SessionStore
 from src.db.turn_writer import TurnWriter
@@ -95,12 +96,20 @@ class ChatRequest(BaseModel):
                                        description="Existing session ID. Omit to start a new session.",
                                        example="550e8400-e29b-41d4-a716-446655440000")
     
+    selected_option_id:   Optional[str] = Field(None,
+                                                description="ID of an option the user clicked in a ui_component selection. When set, bypasses LLM slot extraction.",
+                                                example="bundle_monthly_4500_10gb")
+    selected_option_type: Optional[str] = Field(None,
+                                                description="Type of the selected option. One of: provider, bouquet, bundle_category, bundle, disco, network.",
+                                                example="bundle")
 
     class Config:
         json_schema_extra = {
             "example": {
-                "message":    "I want to buy airtime for 08012345678",
+                "message":    "I want to buy data",
                 "session_id": None,
+                "selected_option_id":   None,
+                "selected_option_type": None,
             }
         }
 
@@ -111,22 +120,31 @@ class ChatResponse(BaseModel):
     response:           str
     intent:             str
     transaction_status: str
-    requires_payment:   bool = False
-    error:              bool = False
+    requires_payment:   bool                    = False
+    error:              bool                    = False
+    ui_component:       Optional[UIComponent]   = None
 
     class Config:
         json_schema_extra = {
             "example": {
                 "session_id":         "550e8400-e29b-41d4-a716-446655440000",
                 "transaction_id":     "7c9e6679-7425-40de-944b-e07fc1f90ae7",
-                "response":           "How much airtime would you like to buy?",
-                "intent":             "buy_airtime",
+                "response":           "Here are the available data bundle durations:",
+                "intent":             "buy_data",
                 "transaction_status": "active",
                 "requires_payment":   False,
                 "error":              False,
+                "ui_component": {
+                    "type":        "category_select",
+                    "title":       "Choose a bundle duration",
+                    "slot_target": "bundle_category",
+                    "options": [
+                        {"id": "cat_daily",   "label": "Daily"},
+                        {"id": "cat_monthly", "label": "Monthly"},
+                    ],
+                },
             }
         }
-
 
 class SessionInitRequest(BaseModel):
     user_id: Optional[str] = Field(None,
@@ -187,13 +205,21 @@ async def chat(
     - Omit `session_id` on the first message — a new session will be created
       and the `session_id` returned in the response.
     - Pass `session_id` on all subsequent messages to continue the conversation.
-    - Pass `X-User-ID` header if the user is authenticated on your platform.
-    """
-    result = await orchestrator.handle_turn(
-        user_message=body.message,
-        session_id=body.session_id,
-        user_id=x_user_id,
-    )
+    - Pass `X-User-ID` header if the user is authenticated on your platform."""
+    # If the user clicked a UI option card, use the fast selection path
+    if body.selected_option_id and body.selected_option_type:
+        result = await orchestrator.handle_selection(
+            option_id=body.selected_option_id,
+            option_type=body.selected_option_type,
+            session_id=body.session_id or "",
+            user_id=x_user_id,
+        )
+    else:
+        result = await orchestrator.handle_turn(
+            user_message=body.message,
+            session_id=body.session_id,
+            user_id=x_user_id,
+        )
 
     return ChatResponse(
         session_id=result.session_id,
@@ -203,6 +229,7 @@ async def chat(
         transaction_status=result.transaction_status,
         requires_payment=result.requires_payment,
         error=result.error,
+        ui_component=result.ui_component,
     )
 
 

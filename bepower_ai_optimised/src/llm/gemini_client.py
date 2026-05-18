@@ -18,7 +18,7 @@ import os
 import time
 from dataclasses import dataclass, field
 from typing import Optional
-
+from langsmith import wrappers
 from google import genai
 from google.genai import types
 from google.api_core.exceptions import ResourceExhausted, ServiceUnavailable
@@ -93,6 +93,7 @@ class GeminiClient:
     def __init__(self):
         self.client = client
 
+
     def call(
         self,
         system_instruction: str,
@@ -121,6 +122,12 @@ class GeminiClient:
                     f"Gemini call attempt {attempt}/{MAX_RETRIES} | {context_summary}"
                 )
 
+                client= wrappers.wrap_gemini(self.client,tracing_extra={
+            "tags": ["gemini", "python"],
+            "metadata": {
+                "integration": "google-genai",
+            },
+        },)
                 raw_response = self.client.models.generate_content(
                     contents=contents,
                     model= GEMINI_MODEL,
