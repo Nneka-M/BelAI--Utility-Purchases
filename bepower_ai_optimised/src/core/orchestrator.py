@@ -28,8 +28,9 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
+from core.prompt_builder import BuiltPrompt
 
-from src.core.prompt_builder import (
+from core.prompt_builder import (
     SessionContext,
     SlotState,
     ConversationTurn,
@@ -37,29 +38,27 @@ from src.core.prompt_builder import (
     build_prefill_slot_state,
     _get_required_slots,
 )
-from src.llm.gemini_client import (
+from llm.gemini_client import (
     GeminiClient,
     GeminiResponse,
     GeminiError,
     build_fallback_response,
     gemini_client,
 )
-from src.rag.retriever import (
+from rag.retriever import (
     retrieve,
     retrieve_many_shot,
     retrieve_faq,
     retrieve_by_option_group,
     RAGContext,
 )
-from src.db.session_store import SessionStore
-from src.db.transaction_store import TransactionStore
-from src.db.turn_writer import TurnWriter
-from src.validation.validators import validate_slot
-from src.integrations.backend import BackendAPI
-from src.api.ui_components import (
-    UIComponent, build_option_select, build_category_select,
-    build_receipt, build_confirm_buttons,
-)
+from integrations.backend import PurchaseResult
+from db.session_store import SessionStore
+from db.transaction_store import TransactionStore
+from db.turn_writer import TurnWriter
+from validation.validators import validate_slot
+from integrations.backend import BackendAPI
+# ui_components removed — re-add when UI layer is ready
 
 logger = logging.getLogger(__name__)
 
@@ -97,7 +96,6 @@ class TurnResult:
     transaction_status: str
     requires_payment:   bool = False
     error:              bool = False
-    ui_component:       Optional[UIComponent] = None
     debug: dict         = field(default_factory=dict)
 
 
@@ -109,7 +107,7 @@ class Orchestrator:
         self.session_store      = SessionStore()
         self.transaction_store  = TransactionStore()
         self.turn_writer        = TurnWriter()
-        self.backend_api        = BackendAPI()
+        self.backend       = BackendAPI()
         self.client             = gemini_client   # singleton
 
     # ── Public entry point ────────────────────────────────────────────────────
@@ -164,7 +162,17 @@ class Orchestrator:
                 session_id, active_tx, user_message, user_id
             )
 
-        # ── Step 3: Load active transaction + slot state ──────────────────────
+        # ── Step 3: Load user profile + wallet balance ───────────────────────
+        user_profile  = None
+        wallet_balance = None
+        if user_id:
+            user_profile   = await self.backend.get_user_profile(user_id, session_id)
+            wallet_balance = await self.backend.get_wallet_balance(user_id, session_id)
+            # Use the backend's canonical user_id (in case frontend sent something else)
+            if user_profile:
+                user_id = user_profile.user_id
+
+        # ── Step 4: Load active transaction + slot state ──────────────────────
         if not active_tx:
             active_tx = await self.transaction_store.get_active(session_id)
 
@@ -214,18 +222,23 @@ class Orchestrator:
             is_buy_again=is_buy_again,
         )
 
-        # ── Step 8: Build prompt ──────────────────────────────────────────────
+        # ── Step 8: Build prompt ─────────────────────────────────────────────
         session_ctx = SessionContext(
-            session_id=session_id,
-            user_id=user_id,
-            transaction_id=active_tx["transaction_id"] if active_tx else None,
-            transaction_status=active_tx["status"] if active_tx else "idle",
-            active_intent=active_intent,
-            slot_state=slot_state,
-            history=history,
-            last_completed_transaction=last_tx,
-            is_returning_user=not is_new_session,
-            is_timeout_resume=False,
+            session_id=         session_id,
+            user_id=            user_id,
+            transaction_id=     active_tx["transaction_id"] if active_tx else None,
+            transaction_status= active_tx["status"] if active_tx else "idle",
+            active_intent=      active_intent,
+            slot_state=         slot_state,
+            history=            history,
+            last_completed_transaction= last_tx,
+            is_returning_user=  not is_new_session,
+            is_timeout_resume=  False,
+            user_first_name=    user_profile.first_name  if user_profile else None,
+            user_last_name=     user_profile.last_name   if user_profile else None,
+            user_email=         user_profile.email       if user_profile else None,
+            user_phone=         user_profile.phone       if user_profile else None,
+            wallet_balance=     wallet_balance,
         )
 
         built = build_prompt(
@@ -308,7 +321,34 @@ class Orchestrator:
                     transaction_status=active_tx["status"],
                 )
 
-        # ── Step 12: Slot merge ───────────────────────────────────────────────
+        # ── Step 12: Create transaction on first purchase intent ─────────────
+        # Do this BEFORE slot merge so the transaction exists for history
+        # on the very next turn, even if no slots were extracted this turn.
+        purchase_intents = {"buy_airtime","buy_data","buy_electricity","buy_cable"}
+        if (
+            llm_result.intent in purchase_intents
+            and not active_tx
+            and llm_result.intent not in ("faq", "customer_support", "unknown")
+        ):
+            active_tx = await self.transaction_store.create(
+                session_id= session_id,
+                intent=     llm_result.intent,
+                user_id=    user_id,
+            )
+            # Initialise empty slot state for this intent
+            required = _get_required_slots(llm_result.intent)
+            slot_state = SlotState(
+                intent=     llm_result.intent,
+                slots=      {},
+                slots_meta= {
+                    "required":          required,
+                    "filled":            [],
+                    "pending":           required.copy(),
+                    "failed_validation": [],
+                },
+            )
+
+        # ── Step 13: Slot merge ───────────────────────────────────────────────
         active_tx, slot_state = await self._merge_slots(
             llm_result=llm_result,
             active_tx=active_tx,
@@ -327,13 +367,18 @@ class Orchestrator:
                 built=built,
             )
 
-        # ── Step 14: FSM advance ──────────────────────────────────────────────
-        active_tx = await self._advance_fsm(
-            llm_result=llm_result,
-            active_tx=active_tx,
-            slot_state=slot_state,
-            session_id=session_id,
+        # ── Step 14: FSM advance + purchase execution ────────────────────────
+        active_tx, purchase_override = await self._advance_fsm(
+            llm_result= llm_result,
+            active_tx=  active_tx,
+            slot_state= slot_state,
+            session_id= session_id,
+            user_id=    user_id,
         )
+        # If the purchase returned a real result, use that as the response
+        # instead of Gemini's generic "transaction completed" text
+        if purchase_override:
+            llm_result.response = purchase_override
 
         # ── Step 15: Write turn to DB ─────────────────────────────────────────
         await self._write_turn(
@@ -350,14 +395,6 @@ class Orchestrator:
         # ── Step 16: Return result ────────────────────────────────────────────
         tx_status = active_tx["status"] if active_tx else "idle"
 
-        # Build UI component based on current state + RAG results
-        ui = self._build_ui_component(
-            intent=llm_result.intent,
-            rag_context=rag_context,
-            slot_state=slot_state,
-            tx_status=tx_status,
-        )
-
         return TurnResult(
             session_id=session_id,
             transaction_id=active_tx["transaction_id"] if active_tx else None,
@@ -365,7 +402,6 @@ class Orchestrator:
             intent=llm_result.intent,
             transaction_status=tx_status,
             requires_payment=(tx_status == "confirming"),
-            ui_component=ui,
             debug={
                 "context_summary": built.context_summary,
                 "latency_ms":      llm_result.latency_ms,
@@ -495,18 +531,35 @@ class Orchestrator:
         transaction_id: Optional[str],
     ) -> list[ConversationTurn]:
         """
-        Load conversation turns scoped to the active transaction only.
-        If no active transaction, return empty (IDLE state has no history to inject).
-        """
-        if not transaction_id:
-            return []
+        Load conversation history for context.
 
-        rows = await self.turn_writer.get_turns_for_transaction(transaction_id)
+        Priority:
+          1. Active transaction turns  — most focused, used when tx exists
+          2. Recent session turns      — fallback for FAQ / first turn / idle state
+             (last 6 turns max to avoid bloating the prompt)
+        """
+        if transaction_id:
+            rows = await self.turn_writer.get_turns_for_transaction(transaction_id)
+            if rows:
+                return [
+                    ConversationTurn(
+                        role=    row["role"],
+                        message= row["user_message"] if row["role"] == "user"
+                                 else row["bot_response"],
+                        intent=  row.get("intent"),
+                    )
+                    for row in rows
+                ]
+
+        # No transaction or transaction has no turns yet — use recent session turns
+        # Limit to 6 (3 exchanges) to keep the prompt lean
+        rows = await self.turn_writer.get_turns_for_session(session_id, limit=6)
         return [
             ConversationTurn(
-                role=row["role"],
-                message=row["user_message"] if row["role"] == "user" else row["bot_response"],
-                intent=row.get("intent"),
+                role=    row["role"],
+                message= row["user_message"] if row["role"] == "user"
+                         else row["bot_response"],
+                intent=  row.get("intent"),
             )
             for row in rows
         ]
@@ -517,16 +570,11 @@ class Orchestrator:
         self,
         intent:     str,
         slot_state: Optional[SlotState],
+        session_id: Optional[str] = None,
     ) -> RAGContext:
         """
-        Fetch RAG context based on intent and current slot state.
-
-        Flow per intent:
-          buy_cable    → if provider known: fetch that provider's bouquets
-                         else: fetch provider list so Gemini presents it
-          buy_data     → if category known: fetch those bundles
-                         else: fetch category list so Gemini presents it
-          buy_electricity → semantic search on DISCO list
+        Fetch context based on intent and slot state.
+        Priority: backend API (live) → Pinecone fallback → static fallback.
         """
         slots = slot_state.slots if slot_state else {}
 
@@ -534,58 +582,59 @@ class Orchestrator:
         if intent == "buy_cable":
             provider = slots.get("provider", {}).get("value")
             if provider:
-                provider_map = {
-                    "dstv":       "tv_dstv",
-                    "gotv":       "tv_gotv",
-                    "go tv":      "tv_gotv",
-                    "startimes":  "tv_startimes",
-                    "star times": "tv_startimes",
-                }
-                option_group = provider_map.get(provider.lower().strip())
-                if option_group:
-                    results = retrieve_by_option_group(option_group, "tv_plans")
-                    return RAGContext(intent=intent, results=results,
+                plans = await self.backend.get_cable_plans(provider, session_id)
+                if plans:
+                    return RAGContext(intent=intent,
+                                     results=_plans_to_rag_results(plans, "tv_plans"),
                                      namespaces_queried=["tv_plans"])
-
-            # No provider yet — return provider list for Gemini to present
-            results = retrieve_by_option_group("tv_providers", "tv_plans")
-            if not results:
-                results = _static_tv_providers()
-            return RAGContext(intent=intent, results=results,
-                              namespaces_queried=["tv_plans"])
+            providers = await self.backend.get_cable_providers(session_id)
+            results = _providers_to_rag_results(providers, "tv_plans") if providers else _static_tv_providers()
+            return RAGContext(intent=intent, results=results, namespaces_queried=["tv_plans"])
 
         # ── Data bundles ──────────────────────────────────────────────────────
         if intent == "buy_data":
-            category = slots.get("bundle_category", {}).get("value")
-            if category:
-                category_map = {
-                    "daily":    "data_bundle_daily",
-                    "weekly":   "data_bundle_weekly",
-                    "monthly":  "data_bundle_monthly",
-                    "2-months": "data_bundle_2-months",
-                    "2 months": "data_bundle_2-months",
-                    "3-months": "data_bundle_3-months",
-                    "3 months": "data_bundle_3-months",
-                    "yearly":   "data_bundle_yearly",
-                }
-                option_group = category_map.get(category.lower().strip())
-                if option_group:
-                    results = retrieve_by_option_group(option_group, "data_bundles")
-                    return RAGContext(intent=intent, results=results,
+            network  = slots.get("network",         {}).get("value")
+            duration = slots.get("bundle_category", {}).get("value")  # day/month/year
+
+            if network:
+                plans = await self.backend.get_data_plans(network, session_id)
+                if plans:
+                    # Filter by timeUnit if the user has chosen a duration
+                    if duration:
+                        time_map = {
+                            "daily": "day", "day": "day",
+                            "weekly": "week", "week": "week",
+                            "monthly": "month", "month": "month",
+                            "yearly": "year", "year": "year",
+                            "2-months": "2months", "3-months": "3months",
+                        }
+                        time_unit = time_map.get(duration.lower(), duration.lower())
+                        filtered = [p for p in plans if
+                                    getattr(p, "time_unit", None) == time_unit
+                                    or getattr(p, "validity", "").lower() == time_unit]
+                        if filtered:
+                            plans = filtered
+
+                    return RAGContext(intent=intent,
+                                     results=_plans_to_rag_results(plans, "data_bundles"),
                                      namespaces_queried=["data_bundles"])
 
-            # No category yet — return category list for Gemini to present
-            results = retrieve_by_option_group("data_bundle_categories", "data_bundles")
-            if not results:
-                results = _static_data_categories()
-            return RAGContext(intent=intent, results=results,
-                              namespaces_queried=["data_bundles"])
+            providers = await self.backend.get_network_providers(session_id)
+            results = _providers_to_rag_results(providers, "data_bundles") if providers else _static_data_categories()
+            return RAGContext(intent=intent, results=results, namespaces_queried=["data_bundles"])
 
         # ── Electricity ───────────────────────────────────────────────────────
         if intent == "buy_electricity":
-            return retrieve(intent, slots)
+            disco = slots.get("disco", {}).get("value")
+            if not disco:
+                providers = await self.backend.get_electricity_providers(session_id)
+                if providers:
+                    return RAGContext(intent=intent,
+                                     results=_providers_to_rag_results(providers, "disco_list"),
+                                     namespaces_queried=["disco_list"])
 
         return retrieve(intent, slots)
+
 
     # ── Many-shot ─────────────────────────────────────────────────────────────
 
@@ -699,14 +748,16 @@ class Orchestrator:
         intent    = llm_result.intent
 
         if not extracted and not slot_state:
-            # Nothing to merge — FAQ or unknown intent
+            # Nothing to merge — FAQ, unknown intent, or no slots yet
             return active_tx, slot_state
 
-        # Create transaction if this is the first slot-bearing turn
+        # Transaction should already exist from Step 12 above.
+        # This guard is a safety net only — shouldn't normally fire.
         if not active_tx and intent not in ("faq", "customer_support", "unknown"):
             active_tx = await self.transaction_store.create(
                 session_id=session_id,
                 intent=intent,
+                user_id=None,
             )
 
         if not active_tx:
@@ -781,7 +832,7 @@ class Orchestrator:
         active_tx:   dict,
         session_id:  str,
         session_ctx: "SessionContext",
-        built:       "BuiltPrompt",
+        built:       BuiltPrompt,
     ) -> tuple[GeminiResponse, SlotState, dict]:
         """
         Run backend validation for slots that require it (meter number, smartcard).
@@ -789,7 +840,6 @@ class Orchestrator:
         On failure: marks slot as failed, increments attempts, triggers re-prompt.
         Returns updated (llm_result, slot_state, active_tx).
         """
-        from src.core.prompt_builder import BuiltPrompt
 
         for slot_name in requires_validation:
             slot_data = slot_state.slots.get(slot_name, {})
@@ -856,7 +906,7 @@ class Orchestrator:
                     )
 
                 # Return a GeminiResponse that surfaces the validation error
-                from src.llm.gemini_client import GeminiResponse as GR
+                from llm.gemini_client import GeminiResponse as GR
                 error_response = GR(
                     intent=active_tx["intent"],
                     confidence="high",
@@ -887,7 +937,7 @@ class Orchestrator:
         # Re-call Gemini now that derived slots are filled and validation passed.
         # This gives the model the validated customer name etc. to include in
         # the next response (e.g. "I found meter for JOHN DOE — is that correct?")
-        from src.core.prompt_builder import build_prompt, SessionContext
+        from core.prompt_builder import build_prompt, SessionContext
         session_ctx.slot_state = slot_state
         rebuilt = build_prompt(
             user_message="[validation passed — continue flow]",
@@ -907,46 +957,170 @@ class Orchestrator:
 
     async def _advance_fsm(
         self,
-        llm_result: GeminiResponse,
-        active_tx:  Optional[dict],
-        slot_state: Optional[SlotState],
-        session_id: str,
-    ) -> Optional[dict]:
+        llm_result:  GeminiResponse,
+        active_tx:   Optional[dict],
+        slot_state:  Optional[SlotState],
+        session_id:  str,
+        user_id:     Optional[str] = None,
+    ) -> tuple[Optional[dict], Optional[str]]:
         """
-        Advance the transaction state machine based on:
-          - The new transaction_status from Gemini
-          - Whether all slots are filled
-          - Whether the user confirmed or cancelled
+        Advance the transaction FSM.
+        When status moves to confirming and user says confirm → execute purchase.
+        Returns (updated_tx, override_response_text | None).
+        override_response_text is set when the purchase result needs to
+        replace Gemini's response (e.g. show real token, handle failure).
         """
         if not active_tx:
-            return active_tx
+            return active_tx, None
 
         tx_id      = active_tx["transaction_id"]
         new_status = llm_result.transaction_status
         current    = active_tx.get("status", "idle")
+        override   = None
 
-        # Guard against illegal state transitions
-        # e.g. can't go from completed → active
         allowed = _allowed_transitions(current)
         if new_status not in allowed:
-            logger.warning(
-                f"Illegal FSM transition {current} → {new_status} — ignoring"
+            logger.warning(f"Illegal FSM transition {current} → {new_status} — ignoring")
+            return active_tx, None
+
+        # ── User confirmed — execute the purchase ─────────────────────────────
+        if current == "confirming" and new_status == "completed":
+            result, override = await self._execute_purchase(
+                active_tx=  active_tx,
+                slot_state= slot_state,
+                user_id=    user_id,
+                session_id= session_id,
             )
-            return active_tx
+            if not result.success:
+                # Purchase failed — stay in confirming or go to failed
+                new_status = "failed" if result.error != "insufficient_balance" else "confirming"
+                override   = result.message
 
         if new_status != current:
             await self.transaction_store.update_status(tx_id, new_status)
             active_tx["status"] = new_status
 
-            # When a transaction completes, write to purchases table
             if new_status == "completed":
                 await self.transaction_store.write_purchase(
-                    transaction_id=tx_id,
-                    slot_state=slot_state,
-                    intent=active_tx["intent"],
+                    transaction_id= tx_id,
+                    slot_state=     slot_state,
+                    intent=         active_tx["intent"],
                 )
 
-        return active_tx
+        return active_tx, override
+
+    async def _execute_purchase(
+        self,
+        active_tx:  dict,
+        slot_state: Optional[SlotState],
+        user_id:    Optional[str],
+        session_id: str,
+    ) -> tuple[PurchaseResult, Optional[str]]:
+        """
+        Call the correct backend purchase endpoint based on intent.
+        Returns (PurchaseResult, override_response_text | None).
+        """
+        from integrations.backend import PurchaseResult as PR
+
+        if not user_id:
+            return PR(success=False, error="no_user",
+                      message="I couldn't identify your account. Please try again."), None
+
+        intent = active_tx.get("intent", "")
+        slots  = slot_state.slots if slot_state else {}
+
+        def sv(key): return str(slots.get(key, {}).get("value", ""))
+        def fv(key):
+            v = slots.get(key, {}).get("value")
+            return float(v) if v else 0.0
+
+        try:
+            if intent == "buy_airtime":
+                result = await self.backend.buy_airtime(
+                    user_id=    user_id,
+                    phone=      sv("phone_number"),
+                    network=    sv("network").upper(),
+                    amount=     fv("amount"),
+                    session_id= session_id,
+                )
+
+            elif intent == "buy_data":
+                result = await self.backend.buy_data(
+                    user_id=     user_id,
+                    phone=       sv("phone_number"),
+                    network=     sv("network").upper(),
+                    data_bundle= sv("bundle_id"),
+                    amount=      fv("bundle_amount") or fv("amount"),
+                    session_id=  session_id,
+                )
+
+            elif intent == "buy_electricity":
+                result = await self.backend.buy_electricity(
+                    user_id=    user_id,
+                    meter=      sv("meter_number"),
+                    disco=      sv("disco").upper(),
+                    amount=     fv("amount"),
+                    session_id= session_id,
+                )
+
+            elif intent == "buy_cable":
+                result = await self.backend.buy_cable(
+                    user_id=      user_id,
+                    smartcard=    sv("smartcard_number"),
+                    provider=     sv("provider").upper(),
+                    package_name= sv("bouquet_id"),
+                    amount=       fv("bouquet_amount") or fv("amount"),
+                    session_id=   session_id,
+                )
+
+            else:
+                return PR(success=False, error="unknown_intent",
+                          message="I couldn't process that purchase."), None
+
+        except Exception as e:
+            logger.exception(f"_execute_purchase failed: {e}")
+            return PR(success=False, error="unknown",
+                      message="Something went wrong processing your purchase. Please try again."), None
+
+        if not result.success:
+            logger.warning(f"Purchase failed for {intent}: {result.error} — {result.message}")
+            return result, result.message
+
+        # ── Build success response ─────────────────────────────────────────────
+        # Store reference in slot state so receipt can display it
+        if slot_state and result.reference:
+            slot_state.slots["backend_reference"] = {
+                "value": result.reference, "status": "confirmed",
+                "source": "derived", "user_confirmed": True,
+            }
+
+        # Craft the success message based on service type
+        if intent == "buy_electricity" and result.token:
+            override = (
+                f"✅ Payment successful!"
+                f"🔑 Token: {result.token}"
+                f"⚡ Units: {result.units} kWh"
+                f"Reference: {result.reference}"
+            )
+        elif intent == "buy_airtime":
+            override = (
+                f"✅ ₦{fv('amount'):,.0f} airtime sent to {sv('phone_number')}!"
+                f"Reference: {result.reference}"
+            )
+        elif intent == "buy_data":
+            override = (
+                f"✅ Data bundle activated for {sv('phone_number')}!"
+                f"Reference: {result.reference}"
+            )
+        elif intent == "buy_cable":
+            override = (
+                f"✅ {sv('provider')} subscription renewed!"
+                f"Reference: {result.reference}"
+            )
+        else:
+            override = f"✅ Purchase successful! Reference: {result.reference}"
+
+        return result, override
 
     # ── DB write ──────────────────────────────────────────────────────────────
 
@@ -1013,8 +1187,14 @@ class Orchestrator:
           - RAG results present + intent needs selection → option/category select
           - everything else → None (plain text response)
         """
-        if tx_status == "confirming" and slot_state:
-            return build_receipt(intent, slot_state.slots)
+        if tx_status in ("confirming", "completed") and slot_state:
+            reference = slot_state.slots.get("backend_reference", {}).get("value")
+            return build_receipt(
+                intent=    intent,
+                slots=     slot_state.slots,
+                reference= reference,
+                completed= (tx_status == "completed"),
+            )
 
         if not rag_context or rag_context.is_empty():
             return None
@@ -1063,6 +1243,28 @@ class Orchestrator:
                     results=rag_context.results,
                 )
 
+        return None
+
+    # ── Transaction history/status UI ─────────────────────────────────────────
+
+    async def _handle_transaction_intent(
+        self,
+        intent:     str,
+        user_id:    str,
+        session_id: str,
+    ) -> Optional[UIComponent]:
+        """
+        Fetch and render transaction history or status as a UI component.
+        Called by the orchestrator when intent is transaction_history
+        or transaction_status.
+        """
+        if intent == "transaction_history":
+            data = await self.backend.get_transaction_history(
+                user_id=user_id, session_id=session_id
+            )
+            txs = data.get("transactions", [])
+            if txs:
+                return build_transaction_history(txs)
         return None
 
     # ── Handle structured selection (click, not free text) ────────────────────
@@ -1254,8 +1456,56 @@ def _allowed_transitions(current: str) -> set[str]:
 # ── Static fallbacks ─────────────────────────────────────────────────────────
 # Used when Pinecone does not have the option_group record yet.
 
+def _plans_to_rag_results(plans: list, namespace: str) -> list:
+    """Convert backend PlanItem list to RetrievalResult list for RAG context."""
+    from rag.retriever import RetrievalResult
+    results = []
+    for p in plans:
+        validity_str = getattr(p, "validity", "") or ""
+        time_unit    = getattr(p, "time_unit", "") or ""
+        duration     = getattr(p, "duration", None)
+
+        # Build a rich text description for Gemini to present
+        desc_parts = [p.name, f"₦{p.price:,.0f}"]
+        if validity_str:
+            desc_parts.append(validity_str)
+        if getattr(p, "channels", None):
+            desc_parts.append(f"{p.channels} channels")
+
+        results.append(RetrievalResult(
+            id=        p.id,
+            text=      " | ".join(desc_parts),
+            score=     1.0,
+            metadata={
+                "name":      p.name,
+                "price":     p.price,
+                "validity":  validity_str,
+                "time_unit": time_unit,
+                "duration":  duration,
+                "channels":  getattr(p, "channels", 0) or 0,
+            },
+            namespace= namespace,
+        ))
+    return results
+
+
+def _providers_to_rag_results(providers: list, namespace: str) -> list:
+    """Convert backend Provider list to RetrievalResult list for RAG context."""
+    from rag.retriever import RetrievalResult
+    return [
+        RetrievalResult(
+            id=        p.code,
+            text=      p.name + (f" ({p.state})" if p.state else ""),
+            score=     1.0,
+            metadata={"name": p.name, "code": p.code, "state": p.state or ""},
+            namespace= namespace,
+        )
+        for p in providers
+    ]
+
+
 def _static_tv_providers() -> list:
-    from src.rag.retriever import RetrievalResult
+    from rag.retriever import RetrievalResult
     providers = [("provider_dstv", "DStv"), ("provider_gotv", "GOtv"), ("provider_startimes", "Startimes")]
     return [
         RetrievalResult(id=pid, text=name, score=1.0,
@@ -1266,7 +1516,7 @@ def _static_tv_providers() -> list:
 
 
 def _static_data_categories() -> list:
-    from src.rag.retriever import RetrievalResult
+    from rag.retriever import RetrievalResult
     cats = [("cat_daily","Daily"),("cat_weekly","Weekly"),("cat_monthly","Monthly"),
             ("cat_2months","2-Months"),("cat_3months","3-Months"),("cat_yearly","Yearly")]
     return [

@@ -9,7 +9,7 @@ import logging
 from datetime import datetime, timezone, timedelta
 from typing import Optional
 
-from src.db.postgres import get_pool
+from db.postgres import get_pool
 
 logger = logging.getLogger(__name__)
 

@@ -122,12 +122,12 @@ class GeminiClient:
                     f"Gemini call attempt {attempt}/{MAX_RETRIES} | {context_summary}"
                 )
 
-                client= wrappers.wrap_gemini(self.client,tracing_extra={
-            "tags": ["gemini", "python"],
-            "metadata": {
-                "integration": "google-genai",
-            },
-        },)
+            #     client= wrappers.wrap_gemini(self.client,tracing_extra={
+            # "tags": ["gemini", "python"],
+            # "metadata": {
+            #     "integration": "google-genai",
+            # },
+        # },)
                 raw_response = self.client.models.generate_content(
                     contents=contents,
                     model= GEMINI_MODEL,

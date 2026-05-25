@@ -8,7 +8,7 @@ Every message exchange — user and assistant — gets a row here.
 import logging
 from typing import Optional
 
-from src.db.postgres import get_pool
+from db.postgres import get_pool
 
 logger = logging.getLogger(__name__)
 
@@ -109,8 +109,9 @@ class TurnWriter:
         limit:      int = 50,
     ) -> list[dict]:
         """
-        Fetch recent turns for a session regardless of transaction.
-        Used for support/audit queries — not used in the main turn pipeline.
+        Fetch recent turns for a session, expanded into alternating
+        user/assistant pairs — same format as get_turns_for_transaction.
+        Used both for history/audit and as the context fallback in _load_history.
         """
         pool = await get_pool()
         async with pool.acquire() as conn:
@@ -119,12 +120,30 @@ class TurnWriter:
                 SELECT *
                 FROM conversation_turns
                 WHERE session_id = $1
+                  AND is_timeout_prompt = false
                 ORDER BY created_at DESC
                 LIMIT $2
                 """,
                 session_id, limit,
             )
-        return [dict(r) for r in reversed(rows)]
+
+        turns = []
+        for row in reversed(rows):
+            turns.append({
+                "role":         "user",
+                "user_message": row["user_message"],
+                "bot_response": "",
+                "intent":       row.get("intent"),
+                "created_at":   row["created_at"],
+            })
+            turns.append({
+                "role":         "assistant",
+                "user_message": "",
+                "bot_response": row["bot_response"],
+                "intent":       row.get("intent"),
+                "created_at":   row["created_at"],
+            })
+        return turns
 
     async def get_last_intent(self, session_id: str) -> Optional[str]:
         """

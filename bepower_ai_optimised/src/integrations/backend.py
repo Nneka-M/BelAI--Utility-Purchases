@@ -1,19 +1,26 @@
 """
 backend_api.py
 --------------
-Stub for all calls to the main BelPower backend API.
-Every method has the correct interface, return shape, and error handling
-so the orchestrator works unchanged when the real backend is wired up.
+All calls to the BelPower backend API for AI integration.
+Auth: X-AI-Token header (static token, not per-user JWT)
+Base: {BACKEND_BASE_URL}/api/v1
 
-To activate real integration:
-  1. Set BACKEND_API_URL in your .env
-  2. Replace the _stub_* methods with real HTTP calls
-  3. Nothing in the orchestrator needs to change
-
-Covers:
-  - User profile retrieval (saved numbers, wallet balance, payment methods)
-  - Saving new user data (phone, meter, smartcard numbers)
-  - Transaction reporting (completed, failed purchases)
+Endpoints covered:
+  User     : GET  /users/profile/me
+             GET  /users/profile/dashboard      (wallet balance)
+  Bills    : POST /bills/airtime
+             POST /bills/data
+             POST /bills/electricity
+             POST /bills/cable
+  Verify   : GET  /bills/verify/meter
+  Plans    : GET  /bills/data/plans?network=
+             GET  /bills/cable/plans?provider=
+  Providers: GET  /bills/providers/electricity
+             GET  /bills/providers/network
+             GET  /bills/providers/cable
+  Tx       : GET  /bills/transactions/history
+             GET  /bills/transactions/{id}
+             GET  /bills/requery/{reference}
 """
 
 import logging
@@ -25,303 +32,540 @@ import httpx
 
 logger = logging.getLogger(__name__)
 
-BACKEND_API_URL    = os.getenv("BACKEND_API_URL", "")
-BACKEND_API_KEY    = os.getenv("BACKEND_API_KEY", "")
-BACKEND_TIMEOUT_S  = 10
-STUB_MODE          = not BACKEND_API_URL   # True when no URL is configured
+BACKEND_BASE_URL = os.environ["BACKEND_BASE_URL"].rstrip("/")
+AI_TOKEN         = os.environ["AI_TOKEN"]
+API_V1           = f"{BACKEND_BASE_URL}/api/v1"
+TIMEOUT_S        = 15
+
+
+def _headers(session_id: Optional[str] = None) -> dict:
+    h = {
+        "Content-Type": "application/json",
+        "X-AI-Token":   AI_TOKEN,
+    }
+    if session_id:
+        h["X-AI-Session-Id"] = session_id
+    return h
 
 
 # ── Return types ──────────────────────────────────────────────────────────────
 
 @dataclass
 class UserProfile:
-    user_id:              str
-    display_name:         str = ""
-    saved_phone_numbers:  list[str] = field(default_factory=list)
-    saved_meter_numbers:  list[str] = field(default_factory=list)
-    saved_smartcard_numbers: list[str] = field(default_factory=list)
-    preferred_network:    Optional[str] = None
-    preferred_disco:      Optional[str] = None
-    wallet_balance:       float = 0.0
-    preferred_payment:    str = "wallet"   # "wallet" | "card"
+    user_id:        str
+    first_name:     str   = ""
+    last_name:      str   = ""
+    email:          str   = ""
+    phone:          str   = ""
+    status:         str   = "active"
+    wallet_balance: float = 0.0
 
 
 @dataclass
-class SaveResult:
-    success:      bool
-    message:      str = ""
-    error:        Optional[str] = None
+class PlanItem:
+    id:        str
+    name:      str
+    price:     float
+    validity:  Optional[str] = None   # display string e.g. "1 day", "1 month"
+    time_unit: Optional[str] = None   # raw timeUnit from backend: "day","week","month","year"
+    duration:  Optional[int] = None   # numeric duration e.g. 1, 7, 30
+    channels:  Optional[int] = None
 
 
 @dataclass
-class TransactionReport:
-    success:      bool
-    backend_ref:  Optional[str] = None
-    error:        Optional[str] = None
+class MeterVerification:
+    is_valid:         bool
+    customer_name:    str = ""
+    customer_address: str = ""
+    meter_number:     str = ""
+    disco:            str = ""
+    meter_type:       str = "prepaid"
+
+
+@dataclass
+class PurchaseResult:
+    success:   bool
+    reference: str            = ""
+    status:    str            = ""
+    message:   str            = ""
+    token:     Optional[str]  = None   # electricity only
+    units:     Optional[float]= None   # electricity only
+    error:     Optional[str]  = None
+
+
+@dataclass
+class Provider:
+    code:  str
+    name:  str
+    state: Optional[str] = None
+
+
+# ── Helpers ──────────────────────────────────────────────────────────────────
+
+def _build_validity_string(time_unit: str, duration) -> str:
+    """Convert timeUnit + duration to a readable validity string."""
+    if not time_unit:
+        return ""
+    label_map = {"day": "day", "week": "week", "month": "month", "year": "year"}
+    unit = label_map.get(time_unit.lower(), time_unit)
+    if duration and int(duration) > 1:
+        return f"{duration} {unit}s"
+    return f"1 {unit}"
 
 
 # ── Client ────────────────────────────────────────────────────────────────────
 
 class BackendAPI:
 
-    def __init__(self):
-        self._headers = {
-            "Content-Type":  "application/json",
-            "X-API-Key":     BACKEND_API_KEY,
-        }
+    # ── User ──────────────────────────────────────────────────────────────────
 
-    # ── User profile ──────────────────────────────────────────────────────────
-
-    async def get_user_profile(self, user_id: str) -> Optional[UserProfile]:
-        """
-        Fetch saved user data from the backend.
-        Used by the orchestrator to pre-fill slots at transaction start.
-
-        Real integration: GET /api/users/{user_id}/profile
-        Returns None if user not found or backend unavailable.
-        """
-        if STUB_MODE:
-            return self._stub_user_profile(user_id)
-
+    async def get_user_profile(
+        self,
+        user_id:    str,
+        session_id: Optional[str] = None,
+    ) -> Optional[UserProfile]:
+        """GET /users/profile/me"""
         try:
-            async with httpx.AsyncClient(timeout=BACKEND_TIMEOUT_S) as client:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
                 resp = await client.get(
-                    f"{BACKEND_API_URL}/api/users/{user_id}/profile",
-                    headers=self._headers,
+                    f"{API_V1}/users/profile/me",
+                    headers=_headers(session_id),
                 )
                 resp.raise_for_status()
                 data = resp.json()
+                if not data.get("success"):
+                    return None
+                u = data["data"]["user"]
                 return UserProfile(
-                    user_id=user_id,
-                    display_name=data.get("display_name", ""),
-                    saved_phone_numbers=data.get("saved_phone_numbers", []),
-                    saved_meter_numbers=data.get("saved_meter_numbers", []),
-                    saved_smartcard_numbers=data.get("saved_smartcard_numbers", []),
-                    preferred_network=data.get("preferred_network"),
-                    preferred_disco=data.get("preferred_disco"),
-                    wallet_balance=float(data.get("wallet_balance", 0)),
-                    preferred_payment=data.get("preferred_payment", "wallet"),
+                    user_id=    u.get("id", user_id),
+                    first_name= u.get("first_name", ""),
+                    last_name=  u.get("last_name", ""),
+                    email=      u.get("email", ""),
+                    phone=      u.get("phone", ""),
+                    status=     u.get("status", "active"),
                 )
-        except httpx.HTTPStatusError as e:
-            if e.response.status_code == 404:
-                return None
-            logger.error(f"Backend profile fetch failed for {user_id}: {e}")
-            return None
         except Exception as e:
-            logger.error(f"Backend profile fetch error for {user_id}: {e}")
+            logger.error(f"get_user_profile failed: {e}")
             return None
 
-    async def get_wallet_balance(self, user_id: str) -> Optional[float]:
-        """
-        Fetch current wallet balance.
-        Called just before confirming a transaction to check sufficiency.
-
-        Real integration: GET /api/users/{user_id}/wallet
-        """
-        if STUB_MODE:
-            return 5000.00   # stub: always sufficient
-
+    async def get_wallet_balance(
+        self,
+        user_id:    str,
+        session_id: Optional[str] = None,
+    ) -> Optional[float]:
+        """GET /users/profile/dashboard — returns wallet balance in NGN"""
         try:
-            async with httpx.AsyncClient(timeout=BACKEND_TIMEOUT_S) as client:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
                 resp = await client.get(
-                    f"{BACKEND_API_URL}/api/users/{user_id}/wallet",
-                    headers=self._headers,
-                )
-                resp.raise_for_status()
-                return float(resp.json().get("balance", 0))
-        except Exception as e:
-            logger.error(f"Wallet balance fetch failed for {user_id}: {e}")
-            return None
-
-    # ── Save user data ────────────────────────────────────────────────────────
-
-    async def save_phone_number(self, user_id: str, phone: str, network: Optional[str] = None) -> SaveResult:
-        """
-        Save a new phone number to the user's profile.
-        Called after a successful airtime/data purchase with a new number.
-
-        Real integration: POST /api/users/{user_id}/phone-numbers
-        """
-        if STUB_MODE:
-            logger.info(f"[STUB] Would save phone {phone} for user {user_id}")
-            return SaveResult(success=True, message="Phone number saved (stub).")
-
-        try:
-            async with httpx.AsyncClient(timeout=BACKEND_TIMEOUT_S) as client:
-                resp = await client.post(
-                    f"{BACKEND_API_URL}/api/users/{user_id}/phone-numbers",
-                    headers=self._headers,
-                    json={"phone_number": phone, "network": network},
-                )
-                resp.raise_for_status()
-                return SaveResult(success=True, message="Phone number saved.")
-        except Exception as e:
-            logger.error(f"Save phone failed for {user_id}: {e}")
-            return SaveResult(success=False, error=str(e))
-
-    async def save_meter_number(
-        self,
-        user_id: str,
-        meter_number: str,
-        disco: str,
-        customer_name: str,
-        meter_type: str,
-    ) -> SaveResult:
-        """
-        Save a validated meter number to the user's profile.
-        Called after successful meter validation, before the purchase.
-
-        Real integration: POST /api/users/{user_id}/meter-numbers
-        """
-        if STUB_MODE:
-            logger.info(f"[STUB] Would save meter {meter_number} for user {user_id}")
-            return SaveResult(success=True, message="Meter number saved (stub).")
-
-        try:
-            async with httpx.AsyncClient(timeout=BACKEND_TIMEOUT_S) as client:
-                resp = await client.post(
-                    f"{BACKEND_API_URL}/api/users/{user_id}/meter-numbers",
-                    headers=self._headers,
-                    json={
-                        "meter_number":  meter_number,
-                        "disco":         disco,
-                        "customer_name": customer_name,
-                        "meter_type":    meter_type,
-                    },
-                )
-                resp.raise_for_status()
-                return SaveResult(success=True, message="Meter number saved.")
-        except Exception as e:
-            logger.error(f"Save meter failed for {user_id}: {e}")
-            return SaveResult(success=False, error=str(e))
-
-    async def save_smartcard_number(
-        self,
-        user_id: str,
-        smartcard_number: str,
-        provider: str,
-        customer_name: str,
-    ) -> SaveResult:
-        """
-        Save a validated smartcard number to the user's profile.
-
-        Real integration: POST /api/users/{user_id}/smartcard-numbers
-        """
-        if STUB_MODE:
-            logger.info(f"[STUB] Would save smartcard {smartcard_number} for user {user_id}")
-            return SaveResult(success=True, message="Smart card number saved (stub).")
-
-        try:
-            async with httpx.AsyncClient(timeout=BACKEND_TIMEOUT_S) as client:
-                resp = await client.post(
-                    f"{BACKEND_API_URL}/api/users/{user_id}/smartcard-numbers",
-                    headers=self._headers,
-                    json={
-                        "smartcard_number": smartcard_number,
-                        "provider":         provider,
-                        "customer_name":    customer_name,
-                    },
-                )
-                resp.raise_for_status()
-                return SaveResult(success=True, message="Smart card number saved.")
-        except Exception as e:
-            logger.error(f"Save smartcard failed for {user_id}: {e}")
-            return SaveResult(success=False, error=str(e))
-
-    # ── Transaction reporting ─────────────────────────────────────────────────
-
-    async def report_completed_transaction(
-        self,
-        user_id:        str,
-        transaction_id: str,
-        intent:         str,
-        slots:          dict,
-        token:          Optional[str] = None,
-        api_response:   Optional[dict] = None,
-    ) -> TransactionReport:
-        """
-        Report a completed purchase to the main backend so it can update
-        the user's transaction history and trigger any webhooks.
-
-        Real integration: POST /api/transactions/completed
-        """
-        if STUB_MODE:
-            logger.info(f"[STUB] Would report completed tx {transaction_id} for {user_id}")
-            return TransactionReport(success=True, backend_ref=f"stub-ref-{transaction_id[:8]}")
-
-        try:
-            async with httpx.AsyncClient(timeout=BACKEND_TIMEOUT_S) as client:
-                resp = await client.post(
-                    f"{BACKEND_API_URL}/api/transactions/completed",
-                    headers=self._headers,
-                    json={
-                        "user_id":        user_id,
-                        "transaction_id": transaction_id,
-                        "intent":         intent,
-                        "slots":          slots,
-                        "token":          token,
-                        "api_response":   api_response,
-                    },
+                    f"{API_V1}/users/profile/dashboard",
+                    headers=_headers(session_id),
                 )
                 resp.raise_for_status()
                 data = resp.json()
-                return TransactionReport(
-                    success=True,
-                    backend_ref=data.get("reference"),
-                )
+                if not data.get("success"):
+                    return None
+                return float(data["data"]["wallet"]["balance"])
         except Exception as e:
-            logger.error(f"Report completed tx failed: {e}")
-            return TransactionReport(success=False, error=str(e))
+            logger.error(f"get_wallet_balance failed: {e}")
+            return None
 
-    async def report_failed_transaction(
-        self,
-        user_id:        str,
-        transaction_id: str,
-        intent:         str,
-        reason:         str,
-    ) -> TransactionReport:
-        """
-        Report a failed transaction to the backend.
+    # ── Providers & plans ─────────────────────────────────────────────────────
 
-        Real integration: POST /api/transactions/failed
-        """
-        if STUB_MODE:
-            logger.info(f"[STUB] Would report failed tx {transaction_id}: {reason}")
-            return TransactionReport(success=True)
+    async def get_electricity_providers(
+        self, session_id: Optional[str] = None
+    ) -> list[Provider]:
+        """GET /bills/providers/electricity"""
+        return await self._get_providers("electricity", session_id)
 
+    async def get_network_providers(
+        self, session_id: Optional[str] = None
+    ) -> list[Provider]:
+        """GET /bills/providers/network"""
+        return await self._get_providers("network", session_id)
+
+    async def get_cable_providers(
+        self, session_id: Optional[str] = None
+    ) -> list[Provider]:
+        """GET /bills/providers/cable"""
+        return await self._get_providers("cable", session_id)
+
+    async def _get_providers(
+        self, provider_type: str, session_id: Optional[str]
+    ) -> list[Provider]:
         try:
-            async with httpx.AsyncClient(timeout=BACKEND_TIMEOUT_S) as client:
-                resp = await client.post(
-                    f"{BACKEND_API_URL}/api/transactions/failed",
-                    headers=self._headers,
-                    json={
-                        "user_id":        user_id,
-                        "transaction_id": transaction_id,
-                        "intent":         intent,
-                        "reason":         reason,
-                    },
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.get(
+                    f"{API_V1}/bills/providers/{provider_type}",
+                    headers=_headers(session_id),
                 )
                 resp.raise_for_status()
-                return TransactionReport(success=True)
+                data = resp.json()
+                return [
+                    Provider(code=p["code"], name=p["name"], state=p.get("state"))
+                    for p in data["data"]["providers"]
+                ]
         except Exception as e:
-            logger.error(f"Report failed tx error: {e}")
-            return TransactionReport(success=False, error=str(e))
+            logger.error(f"get_providers({provider_type}) failed: {e}")
+            return []
 
-    # ── Stubs ─────────────────────────────────────────────────────────────────
+    async def get_data_plans(
+        self,
+        network:    str,
+        session_id: Optional[str] = None,
+    ) -> list[PlanItem]:
+        """
+        GET /bills/data/plans?network=MTN
+        Live data plans — replaces Pinecone for data bundle retrieval.
+        """
+        try:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.get(
+                    f"{API_V1}/bills/data/plans",
+                    headers=_headers(session_id),
+                    params={"network": network.upper()},
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                if not data.get("success"):
+                    return []
+                # Handle both flat and nested plan structures
+                plans_data = data.get("data", {})
+                if isinstance(plans_data.get("plans"), dict):
+                    plans_list = plans_data["plans"].get("data", [])
+                else:
+                    plans_list = plans_data.get("plans", [])
+                return [
+                    PlanItem(
+                        id=        p.get("code") or p.get("id", ""),
+                        name=      p.get("desc") or p.get("name", ""),
+                        price=     float(p["price"]),
+                        time_unit= p.get("timeUnit", ""),
+                        duration=  int(p["duration"]) if p.get("duration") else None,
+                        validity=  _build_validity_string(
+                                       p.get("timeUnit",""), p.get("duration")),
+                    )
+                    for p in plans_list if p.get("code") or p.get("id")
+                ]
+        except Exception as e:
+            logger.error(f"get_data_plans({network}) failed: {e}")
+            return []
 
-    def _stub_user_profile(self, user_id: str) -> UserProfile:
+    async def get_cable_plans(
+        self,
+        provider:   str,
+        session_id: Optional[str] = None,
+    ) -> list[PlanItem]:
         """
-        Realistic stub data for development and testing.
-        Simulates a user with some saved data already.
+        GET /bills/cable/plans?provider=DSTV
+        Live cable plans — replaces Pinecone for bouquet retrieval.
         """
-        return UserProfile(
-            user_id=user_id,
-            display_name="Test User",
-            saved_phone_numbers=["08012345678", "09087654321"],
-            saved_meter_numbers=["12345678901"],
-            saved_smartcard_numbers=["1234567890"],
-            preferred_network="MTN",
-            preferred_disco="IKEDC",
-            wallet_balance=5000.00,
-            preferred_payment="wallet",
+        try:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.get(
+                    f"{API_V1}/bills/cable/plans",
+                    headers=_headers(session_id),
+                    params={"provider": provider.upper()},
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                if not data.get("success"):
+                    return []
+                plans_data = data.get("data", {})
+                if isinstance(plans_data.get("plans"), dict):
+                    plans_list = plans_data["plans"].get("data", [])
+                else:
+                    plans_list = plans_data.get("plans", [])
+                return [
+                    PlanItem(
+                        id=        p.get("code") or p.get("id", ""),
+                        name=      p.get("desc") or p.get("name", ""),
+                        price=     float(p["price"]),
+                        time_unit= p.get("timeUnit", ""),
+                        duration=  int(p["duration"]) if p.get("duration") else None,
+                        validity=  _build_validity_string(
+                                       p.get("timeUnit",""), p.get("duration")),
+                        channels=  p.get("channels"),
+                    )
+                    for p in plans_list if p.get("code") or p.get("id")
+                ]
+        except Exception as e:
+            logger.error(f"get_cable_plans({provider}) failed: {e}")
+            return []
+
+    # ── Validation ────────────────────────────────────────────────────────────
+
+    async def verify_meter(
+        self,
+        meter:      str,
+        disco:      str,
+        session_id: Optional[str] = None,
+    ) -> MeterVerification:
+        """GET /bills/verify/meter?meter=12345678910&disco=IKEDC"""
+        try:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.get(
+                    f"{API_V1}/bills/verify/meter",
+                    headers=_headers(session_id),
+                    params={"meter": meter, "disco": disco.upper()},
+                )
+                if resp.status_code == 404:
+                    return MeterVerification(is_valid=False)
+                resp.raise_for_status()
+                data = resp.json()
+                if not data.get("success"):
+                    return MeterVerification(is_valid=False)
+                d = data["data"]
+                return MeterVerification(
+                    is_valid=         d.get("is_valid", False),
+                    customer_name=    d.get("customer_name", ""),
+                    customer_address= d.get("customer_address", ""),
+                    meter_number=     d.get("meter_number", meter),
+                    disco=            d.get("disco", disco),
+                    meter_type=       d.get("meter_type", "prepaid").lower(),
+                )
+        except httpx.TimeoutException:
+            logger.error("verify_meter timed out")
+            return MeterVerification(is_valid=False)
+        except Exception as e:
+            logger.error(f"verify_meter failed: {e}")
+            return MeterVerification(is_valid=False)
+
+    # ── Purchases ─────────────────────────────────────────────────────────────
+
+    async def buy_airtime(
+        self,
+        user_id:    str,
+        phone:      str,
+        network:    str,
+        amount:     float,
+        session_id: Optional[str] = None,
+    ) -> PurchaseResult:
+        """POST /bills/airtime"""
+        return await self._post_bill(
+            "/bills/airtime",
+            {
+                "user_id":     user_id,
+                "phone":       phone,
+                "network":     network.upper(),
+                "amount":      amount,
+                "paymentType": "wallet",
+            },
+            session_id,
         )
+
+    async def buy_data(
+        self,
+        user_id:     str,
+        phone:       str,
+        network:     str,
+        data_bundle: str,     # plan ID e.g. "MTN-1GB"
+        amount:      float,
+        session_id:  Optional[str] = None,
+    ) -> PurchaseResult:
+        """POST /bills/data"""
+        return await self._post_bill(
+            "/bills/data",
+            {
+                "user_id":     user_id,
+                "phone":       phone,
+                "network":     network.upper(),
+                "amount":      amount,
+                "dataBundle":  data_bundle,
+                "paymentType": "wallet",
+            },
+            session_id,
+        )
+
+    async def buy_electricity(
+        self,
+        user_id:    str,
+        meter:      str,
+        disco:      str,
+        amount:     float,
+        session_id: Optional[str] = None,
+    ) -> PurchaseResult:
+        """POST /bills/electricity"""
+        return await self._post_bill(
+            "/bills/electricity",
+            {
+                "user_id":     user_id,
+                "meter":       meter,
+                "disco":       disco.upper(),
+                "amount":      amount,
+                "paymentType": "wallet",
+            },
+            session_id,
+        )
+
+    async def buy_cable(
+        self,
+        user_id:      str,
+        smartcard:    str,
+        provider:     str,
+        package_name: str,    # plan ID e.g. "DSTV-COMPACT"
+        amount:       float,
+        session_id:   Optional[str] = None,
+    ) -> PurchaseResult:
+        """
+        POST /bills/cable
+        Note: backend uses 'meter' as the field name for smartcard number.
+        """
+        return await self._post_bill(
+            "/bills/cable",
+            {
+                "user_id":     user_id,
+                "meter":       smartcard,    # API quirk — smartcard goes in 'meter'
+                "provider":    provider.upper(),
+                "packageName": package_name,
+                "amount":      amount,
+                "paymentType": "wallet",
+            },
+            session_id,
+        )
+
+    # ── Transactions ──────────────────────────────────────────────────────────
+
+    async def get_transaction(
+        self,
+        transaction_id: str,
+        session_id:     Optional[str] = None,
+    ) -> Optional[dict]:
+        """GET /bills/transactions/{id}"""
+        try:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.get(
+                    f"{API_V1}/bills/transactions/{transaction_id}",
+                    headers=_headers(session_id),
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                return data["data"]["transaction"] if data.get("success") else None
+        except Exception as e:
+            logger.error(f"get_transaction({transaction_id}) failed: {e}")
+            return None
+
+    async def get_transaction_history(
+        self,
+        user_id:    str,
+        page:       int = 1,
+        limit:      int = 20,
+        session_id: Optional[str] = None,
+    ) -> dict:
+        """GET /bills/transactions/history?page=1&limit=20"""
+        try:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.get(
+                    f"{API_V1}/bills/transactions/history",
+                    headers=_headers(session_id),
+                    params={"page": page, "limit": limit},
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                return data.get("data", {})
+        except Exception as e:
+            logger.error(f"get_transaction_history failed: {e}")
+            return {"transactions": [], "pagination": {}}
+
+    async def requery_transaction(
+        self,
+        reference:  str,
+        session_id: Optional[str] = None,
+    ) -> Optional[PurchaseResult]:
+        """
+        GET /bills/requery/{reference}
+        Called when a purchase returns status='pending'.
+        Poll this until status is 'completed' or 'failed'.
+        """
+        try:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.get(
+                    f"{API_V1}/bills/requery/{reference}",
+                    headers=_headers(session_id),
+                )
+                resp.raise_for_status()
+                data = resp.json()
+                if not data.get("success"):
+                    return None
+                d = data["data"]
+                return PurchaseResult(
+                    success=   d.get("status") == "completed",
+                    reference= d.get("reference", reference),
+                    status=    d.get("status", ""),
+                    token=     d.get("token"),
+                    units=     d.get("units"),
+                )
+        except Exception as e:
+            logger.error(f"requery_transaction({reference}) failed: {e}")
+            return None
+
+    # ── Internal ──────────────────────────────────────────────────────────────
+
+    async def _post_bill(
+        self,
+        endpoint:   str,
+        payload:    dict,
+        session_id: Optional[str],
+    ) -> PurchaseResult:
+        try:
+            async with httpx.AsyncClient(timeout=TIMEOUT_S) as client:
+                resp = await client.post(
+                    f"{API_V1}{endpoint}",
+                    headers=_headers(session_id),
+                    json=payload,
+                )
+                try:
+                    data = resp.json()
+                except Exception:
+                    data = {}
+
+                if resp.status_code == 402 or (
+                    not data.get("raw", data).get("success", True)
+                    and "insufficient" in str(data.get("raw", data).get("message", "")).lower()
+                ):
+                    d = data.get("raw", data)
+                    required  = d.get("required", "")
+                    available = d.get("available", "")
+                    detail    = (
+                        f" You need ₦{required:,.0f} but your wallet has ₦{available:,.0f}."
+                        if required and available else ""
+                    )
+                    return PurchaseResult(
+                        success=False,
+                        error="insufficient_balance",
+                        message=f"Your wallet balance is insufficient for this transaction.{detail}",
+                    )
+
+                if not resp.is_success:
+                    msg = data.get("message", f"Request failed ({resp.status_code})")
+                    logger.error(f"{endpoint} → {resp.status_code}: {msg}")
+                    return PurchaseResult(success=False, error="api_error", message=msg)
+
+                if not data.get("success"):
+                    return PurchaseResult(
+                        success=False,
+                        error="api_error",
+                        message=data.get("message", "Purchase failed."),
+                    )
+
+                d = data.get("data", {})
+                return PurchaseResult(
+                    success=   True,
+                    reference= d.get("reference", ""),
+                    status=    d.get("status", "completed"),
+                    message=   data.get("message", ""),
+                    token=     d.get("token"),
+                    units=     d.get("units"),
+                )
+
+        except httpx.TimeoutException:
+            logger.error(f"{endpoint} timed out")
+            return PurchaseResult(
+                success=False, error="timeout",
+                message="The request timed out. Please try again.",
+            )
+        except Exception as e:
+            logger.error(f"{endpoint} unexpected error: {e}")
+            return PurchaseResult(
+                success=False, error="unknown",
+                message="Something went wrong. Please try again.",
+            )

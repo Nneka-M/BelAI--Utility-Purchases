@@ -25,10 +25,10 @@ load_dotenv()  # Load environment variables from .env file
 PINECONE_API_KEY = os.getenv("PINECONE_API_KEY")
 GOOGLE_API_KEY   = os.getenv("GOOGLE_API_KEY")
 INDEX_NAME       = os.getenv("PINECONE_INDEX_NAME", "utility-chatbot")
-EMBED_MODEL      = "models/embedding-001"
+EMBED_MODEL      = "gemini-embedding-001"
 EMBED_TASK_TYPE  = "RETRIEVAL_QUERY"   # different task type for queries vs docs
 DEFAULT_TOP_K    = 10
-
+PINECONE_DISABLED = os.getenv("PINECONE_DISABLED", "false").lower() == "true"
 # ── Intent → namespace mapping ────────────────────────────────────────────────
 #
 # Some intents need multiple namespaces (e.g. buy_data needs both the bundle

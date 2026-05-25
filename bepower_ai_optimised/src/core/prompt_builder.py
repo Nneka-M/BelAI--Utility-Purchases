@@ -22,8 +22,8 @@ Nothing in this file calls the Gemini API — it only builds what gets sent.
 from dataclasses import dataclass, field
 from typing import Optional
 
-from src.knowledge.system_prompt import SYSTEM_PROMPT
-from src.rag.retriever import RAGContext, RetrievalResult
+from  knowledge.system_prompt import build_system_prompt
+from  rag.retriever import RAGContext, RetrievalResult
 
 
 # ── Data types ────────────────────────────────────────────────────────────────
@@ -53,13 +53,19 @@ class SessionContext:
     session_id: str
     user_id: Optional[str]
     transaction_id: Optional[str]
-    transaction_status: str        # idle | active | confirming | completed | ...
+    transaction_status: str
     active_intent: Optional[str]
     slot_state: Optional[SlotState]
     history: list[ConversationTurn] = field(default_factory=list)
-    last_completed_transaction: Optional[dict] = None   # for buy-again
+    last_completed_transaction: Optional[dict] = None
     is_returning_user: bool = False
-    is_timeout_resume: bool = False   # user resumed after 30-min timeout
+    is_timeout_resume: bool = False
+    # User profile fields — populated from backend API
+    user_first_name:  Optional[str]   = None
+    user_last_name:   Optional[str]   = None
+    user_email:       Optional[str]   = None
+    user_phone:       Optional[str]   = None
+    wallet_balance:   Optional[float] = None
 
 
 @dataclass
@@ -85,6 +91,32 @@ def _build_session_block(ctx: SessionContext) -> str:
 
     if ctx.user_id:
         lines.append(f"User ID          : {ctx.user_id}")
+
+    # User profile
+    if ctx.user_first_name:
+        full_name = f"{ctx.user_first_name} {ctx.user_last_name or ''}".strip()
+        lines.append(f"User Name        : {full_name}")
+    if ctx.user_phone:
+        lines.append(f"User Phone       : {ctx.user_phone}")
+
+    # Wallet balance — shown so Gemini can warn user before confirming if low
+    if ctx.wallet_balance is not None:
+        lines.append(f"Wallet Balance   : ₦{ctx.wallet_balance:,.2f}")
+        if ctx.slot_state:
+            # Warn if balance may be insufficient for active transaction
+            slots = ctx.slot_state.slots
+            amount = (slots.get("amount") or slots.get("bundle_amount") or
+                      slots.get("bouquet_amount") or {}).get("value")
+            if amount:
+                try:
+                    if float(amount) > ctx.wallet_balance:
+                        lines.append(
+                            f"⚠ WALLET WARNING : Balance ₦{ctx.wallet_balance:,.2f} may be "
+                            f"insufficient for ₦{float(amount):,.2f} transaction. "
+                            f"Inform the user before proceeding to confirm."
+                        )
+                except (ValueError, TypeError):
+                    pass
 
     if ctx.is_timeout_resume:
         lines.append(
@@ -158,20 +190,20 @@ def _build_rag_block(rag_context: Optional[RAGContext]) -> str:
     return rag_context.to_prompt_block()
 
 
-# def _build_many_shot_block(examples: list[RetrievalResult]) -> str:
-#     """
-#     Injects dynamically retrieved few-shot examples for edge case handling.
-#     Only injected when the retriever finds relevant examples (score >= 0.55).
-#     """
-#     if not examples:
-#         return ""
+def _build_many_shot_block(examples: list[RetrievalResult]) -> str:
+    """
+    Injects dynamically retrieved few-shot examples for edge case handling.
+    Only injected when the retriever finds relevant examples (score >= 0.55).
+    """
+    if not examples:
+        return ""
 
-#     lines = ["## Relevant examples for handling this situation\n"]
-#     for ex in examples:
-#         lines.append(ex.text.strip())
-#         lines.append("")   # blank line between examples
+    lines = ["## Relevant examples for handling this situation\n"]
+    for ex in examples:
+        lines.append(ex.text.strip())
+        lines.append("")   # blank line between examples
 
-#     return "\n".join(lines)
+    return "\n".join(lines)
 
 
 def _build_history_block(history: list[ConversationTurn]) -> list[dict]:
@@ -200,6 +232,7 @@ def build_prompt(
     session_ctx: SessionContext,
     rag_context: Optional[RAGContext] = None,
     many_shot_examples: Optional[list[RetrievalResult]] = None,
+    ui_component_type: Optional[str] = None,
 ) -> BuiltPrompt:
     """
     Main entry point. Called by the orchestrator on every turn.
@@ -218,7 +251,7 @@ def build_prompt(
     session_block   = _build_session_block(session_ctx)
     slot_block      = _build_slot_block(session_ctx.slot_state)
     rag_block       = _build_rag_block(rag_context)
-    # many_shot_block = _build_many_shot_block(many_shot_examples or [])
+    many_shot_block = _build_many_shot_block(many_shot_examples or [])
 
     # ── 2. Assemble the full system instruction ────────────────────────────────
     # Order matters: static rules first, then dynamic context.
@@ -229,18 +262,19 @@ def build_prompt(
     context_sections = [s for s in [
         session_block,
         slot_block,
-        rag_block
-        # many_shot_block,
+        rag_block,
+        many_shot_block,
     ] if s]  # only include non-empty sections
 
     context_injection = "\n\n---\n\n".join(context_sections)
 
+    system_prompt_text = build_system_prompt(ui_component_type=ui_component_type)
     system_instruction = (
-        SYSTEM_PROMPT
+        system_prompt_text
         + "\n\n---\n\n## Runtime Context (current turn)\n\n"
         + context_injection
         if context_injection
-        else SYSTEM_PROMPT
+        else system_prompt_text
     )
 
     # ── 3. Build conversation history in Gemini format ─────────────────────────
@@ -312,11 +346,13 @@ def build_prefill_slot_state(last_transaction: dict, intent: str) -> SlotState:
 def _get_required_slots(intent: str) -> list[str]:
     """Returns the required slots for a given intent. Mirrors SLOT_DEFINITIONS."""
     mapping = {
-        "buy_airtime":     ["phone_number", "amount"],
-        "buy_data":        ["phone_number", "network", "bundle_id"],
-        "buy_electricity": ["meter_number", "disco", "amount"],
-        "buy_cable":       ["smartcard_number", "provider", "bouquet_id"],
-        "faq":             [],
-        "customer_support": [],
+        "buy_airtime":        ["phone_number", "amount"],
+        "buy_data":           ["phone_number", "network", "bundle_id"],
+        "buy_electricity":    ["meter_number", "disco", "amount"],
+        "buy_cable":          ["smartcard_number", "provider", "bouquet_id"],
+        "faq":                [],
+        "customer_support":   [],
+        "transaction_status": [],
+        "transaction_history":[],
     }
     return mapping.get(intent, [])
