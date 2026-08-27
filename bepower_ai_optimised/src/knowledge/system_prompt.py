@@ -1,7 +1,7 @@
-"""
 from typing import Optional
 
-system_prompt.py
+"""
+
 ----------------
 Builds the static system prompt that is prepended to every Gemini call.
 This is the authoritative source for:

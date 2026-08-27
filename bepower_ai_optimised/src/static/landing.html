@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>BelPower - Pay Bills</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "error": "#ba1a1a",
+          "on-secondary": "#ffffff",
+          "surface-container-high": "#e8e8e8",
+          "secondary": "#0050cc",
+          "on-background": "#1a1c1c",
+          "outline-variant": "#c7c5d1",
+          "outline": "#777681",
+          "on-error": "#ffffff",
+          "on-tertiary": "#ffffff",
+          "surface-gray": "#F4F7FA",
+          "surface": "#f9f9f9",
+          "error-container": "#ffdad6",
+          "on-primary-fixed-variant": "#3d417c",
+          "on-surface": "#1a1c1c",
+          "deep-navy": "#000041",
+          "on-secondary-fixed": "#001849",
+          "on-primary-fixed": "#10134e",
+          "inverse-on-surface": "#f0f1f1",
+          "surface-container-low": "#f3f3f4",
+          "primary-fixed-dim": "#bfc2ff",
+          "secondary-container": "#0266ff",
+          "surface-container-lowest": "#ffffff",
+          "inverse-primary": "#bfc2ff",
+          "primary-container": "#10134e",
+          "electric-blue": "#0066FF",
+          "on-primary-container": "#7b7fbd",
+          "surface-container-highest": "#e2e2e2",
+          "background": "#f9f9f9",
+          "on-primary": "#ffffff",
+          "surface-variant": "#e2e2e2",
+          "surface-container": "#eeeeee",
+          "secondary-fixed-dim": "#b3c5ff",
+          "primary-fixed": "#e0e0ff",
+          "energy-yellow": "#FFFF00",
+          "inverse-surface": "#2f3131",
+          "on-surface-variant": "#464650"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.125rem",
+          "lg": "0.25rem",
+          "xl": "0.5rem",
+          "full": "0.75rem"
+        },
+        "spacing": {
+          "margin-mobile": "16px",
+          "margin-desktop": "48px",
+          "base": "8px",
+          "gutter": "24px",
+          "container-max": "1280px"
+        },
+        "fontFamily": {
+          "label-md": ["Sora"],
+          "headline-xl-mobile": ["Sora"],
+          "body-lg": ["Sora"],
+          "label-sm": ["Sora"],
+          "headline-lg": ["Sora"],
+          "headline-md": ["Sora"],
+          "headline-xl": ["Sora"],
+          "body-md": ["Sora"]
+        },
+        "fontSize": {
+          "label-md": ["14px", { "lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+          "headline-xl-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+          "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+          "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "500" }],
+          "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "600" }],
+          "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+          "headline-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+          "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }]
+        }
+      }
+    }
+  }
+</script>
+<style>body { font-family: 'Sora', sans-serif; }</style>
+</head>
+<body class="bg-background text-on-background min-h-screen flex flex-col">
+
+<!-- Nav -->
+<header class="bg-surface-container-lowest border-b border-surface-container-highest shadow-sm sticky top-0 z-50">
+  <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop h-16 max-w-container-max mx-auto">
+    <div class="flex items-center gap-6">
+      <div class="flex items-center gap-3">
+        <img src="/static/bela.png" alt="Bela" class="w-8 h-8 rounded-full object-cover object-top">
+        <span class="font-headline-md text-headline-md font-bold text-deep-navy">BelPower</span>
+      </div>
+      <nav class="hidden md:flex gap-6">
+        <a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">Services</a>
+        <a class="text-on-surface-variant hover:text-primary transition-all font-label-md text-label-md" href="#">About</a>
+      </nav>
+    </div>
+    <div class="flex items-center gap-3">
+      <a href="/chat" class="bg-electric-blue text-white px-4 py-2 rounded-lg font-label-md text-label-md hover:bg-secondary transition-colors flex items-center gap-2">
+        <img src="/static/bela.png" alt="Bela" class="w-5 h-5 rounded-full object-cover object-top">
+        Chat with Bela
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="flex-grow">
+
+  <!-- Hero -->
+  <section class="relative w-full py-24 md:py-40 flex items-center min-h-[500px]">
+    <div class="absolute inset-0 bg-deep-navy"></div>
+    <!-- Bela avatar as hero visual -->
+    <div class="absolute right-0 top-0 h-full w-1/2 hidden md:block overflow-hidden">
+      <img src="/static/bela.png" alt="Bela" class="h-full w-full object-cover object-top opacity-30">
+    </div>
+    <div class="absolute inset-0 bg-gradient-to-r from-deep-navy via-deep-navy/90 to-transparent"></div>
+    <div class="relative z-10 max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop w-full">
+      <div class="max-w-2xl space-y-6">
+        <div class="inline-flex items-center gap-2 bg-energy-yellow/10 border border-energy-yellow/30 text-energy-yellow px-4 py-2 rounded-full font-label-sm text-label-sm">
+          <span class="material-symbols-outlined text-sm">bolt</span>
+          Powered by Bela AI
+        </div>
+        <h1 class="font-headline-xl-mobile md:font-headline-xl text-headline-xl-mobile md:text-headline-xl text-white">
+          Power Your Life<br>with Ease.
+        </h1>
+        <p class="font-body-lg text-body-lg text-white/80">
+          Buy airtime, data, electricity tokens, and pay cable TV — all in one conversation with Bela, your BelPower AI assistant.
+        </p>
+        <div class="flex flex-col sm:flex-row gap-4 pt-4">
+          <a href="/chat" class="bg-electric-blue text-white px-8 py-4 rounded-xl font-label-md text-label-md hover:bg-secondary transition-colors shadow-sm text-center flex items-center justify-center gap-2">
+            <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">chat</span>
+            Start Chatting with Bela
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="bg-surface-gray py-16 md:py-24 border-y border-surface-variant">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop">
+      <div class="text-center mb-12">
+        <h2 class="font-headline-lg text-headline-lg text-deep-navy">What can Bela help you with?</h2>
+        <p class="font-body-md text-body-md text-on-surface-variant mt-2">Just tell Bela what you need — no forms, no stress.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <a href="/chat" onclick="startChat('Buy electricity token')" class="bg-white p-6 rounded-2xl border border-surface-variant shadow-sm hover:shadow-md transition-shadow group cursor-pointer text-center flex flex-col items-center justify-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-deep-navy/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-3xl text-electric-blue" style="font-variation-settings:'FILL' 1">bolt</span>
+          </div>
+          <h3 class="font-headline-md text-headline-md text-deep-navy">Electricity</h3>
+          <span class="font-label-md text-label-md text-electric-blue group-hover:underline">Buy Token →</span>
+        </a>
+        <a href="/chat" onclick="startChat('Pay for cable TV')" class="bg-white p-6 rounded-2xl border border-surface-variant shadow-sm hover:shadow-md transition-shadow group cursor-pointer text-center flex flex-col items-center justify-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-deep-navy/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-3xl text-electric-blue" style="font-variation-settings:'FILL' 1">tv</span>
+          </div>
+          <h3 class="font-headline-md text-headline-md text-deep-navy">Cable TV</h3>
+          <span class="font-label-md text-label-md text-electric-blue group-hover:underline">Subscribe →</span>
+        </a>
+        <a href="/chat" onclick="startChat('Buy data bundle')" class="bg-white p-6 rounded-2xl border border-surface-variant shadow-sm hover:shadow-md transition-shadow group cursor-pointer text-center flex flex-col items-center justify-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-deep-navy/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-3xl text-electric-blue" style="font-variation-settings:'FILL' 1">wifi</span>
+          </div>
+          <h3 class="font-headline-md text-headline-md text-deep-navy">Data</h3>
+          <span class="font-label-md text-label-md text-electric-blue group-hover:underline">Buy Bundle →</span>
+        </a>
+        <a href="/chat" onclick="startChat('Buy airtime')" class="bg-white p-6 rounded-2xl border border-surface-variant shadow-sm hover:shadow-md transition-shadow group cursor-pointer text-center flex flex-col items-center justify-center gap-4">
+          <div class="w-16 h-16 rounded-full bg-deep-navy/5 flex items-center justify-center group-hover:scale-110 transition-transform">
+            <span class="material-symbols-outlined text-3xl text-electric-blue" style="font-variation-settings:'FILL' 1">sim_card</span>
+          </div>
+          <h3 class="font-headline-md text-headline-md text-deep-navy">Airtime</h3>
+          <span class="font-label-md text-label-md text-electric-blue group-hover:underline">Top Up →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Bela CTA -->
+  <section class="py-16 bg-deep-navy">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop flex flex-col md:flex-row items-center gap-10">
+      <img src="/static/bela.png" alt="Bela" class="w-32 h-32 rounded-full object-cover object-top shadow-xl border-4 border-energy-yellow/30 flex-shrink-0">
+      <div class="text-center md:text-left space-y-4">
+        <h2 class="font-headline-lg text-headline-lg text-white">Meet Bela, your AI payment assistant</h2>
+        <p class="font-body-lg text-body-lg text-white/70">No menus to navigate. Just chat naturally — Bela understands what you need and gets it done in seconds.</p>
+        <a href="/chat" class="inline-flex items-center gap-2 bg-energy-yellow text-deep-navy px-6 py-3 rounded-xl font-label-md text-label-md hover:bg-yellow-300 transition-colors">
+          <span class="material-symbols-outlined" style="font-variation-settings:'FILL' 1">chat</span>
+          Talk to Bela Now
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust -->
+  <section class="py-16 bg-white">
+    <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop text-center">
+      <p class="font-label-md text-label-md text-on-surface-variant uppercase tracking-widest mb-8">Trusted by Nigerians across all networks</p>
+      <div class="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-60">
+        <div class="font-headline-md text-headline-md font-bold text-deep-navy flex items-center gap-2">
+          <span class="material-symbols-outlined text-3xl">bolt</span> IKEDC
+        </div>
+        <div class="font-headline-md text-headline-md font-bold text-deep-navy flex items-center gap-2">
+          <span class="material-symbols-outlined text-3xl">signal_cellular_alt</span> MTN
+        </div>
+        <div class="font-headline-md text-headline-md font-bold text-deep-navy flex items-center gap-2">
+          <span class="material-symbols-outlined text-3xl">tv</span> DStv
+        </div>
+        <div class="font-headline-md text-headline-md font-bold text-deep-navy flex items-center gap-2">
+          <span class="material-symbols-outlined text-3xl">signal_cellular_alt</span> Airtel
+        </div>
+        <div class="font-headline-md text-headline-md font-bold text-deep-navy flex items-center gap-2">
+          <span class="material-symbols-outlined text-3xl">signal_cellular_alt</span> Glo
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- Footer -->
+<footer class="bg-deep-navy text-white py-12 md:py-16">
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop grid grid-cols-1 md:grid-cols-4 gap-12">
+    <div class="space-y-4">
+      <div class="flex items-center gap-3">
+        <img src="/static/bela.png" alt="Bela" class="w-8 h-8 rounded-full object-cover object-top">
+        <span class="font-headline-md text-headline-md font-bold text-energy-yellow">BelPower</span>
+      </div>
+      <p class="font-body-md text-body-md text-on-primary-container opacity-80">
+        Making utility payments simple, fast, and secure for every Nigerian.
+      </p>
+    </div>
+    <div>
+      <h4 class="font-label-md text-label-md mb-4 text-primary-fixed-dim">Services</h4>
+      <ul class="space-y-3 font-body-md text-body-md opacity-80">
+        <li><a class="hover:text-energy-yellow transition-colors" href="/chat">Electricity Tokens</a></li>
+        <li><a class="hover:text-energy-yellow transition-colors" href="/chat">Airtime & Data</a></li>
+        <li><a class="hover:text-energy-yellow transition-colors" href="/chat">Cable TV</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-label-md text-label-md mb-4 text-primary-fixed-dim">Support</h4>
+      <ul class="space-y-3 font-body-md text-body-md opacity-80">
+        <li><a class="hover:text-energy-yellow transition-colors" href="#">Help Center</a></li>
+        <li><a class="hover:text-energy-yellow transition-colors" href="#">Contact Us</a></li>
+        <li><a class="hover:text-energy-yellow transition-colors" href="#">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-label-md text-label-md mb-4 text-primary-fixed-dim">Legal</h4>
+      <ul class="space-y-3 font-body-md text-body-md opacity-80">
+        <li><a class="hover:text-energy-yellow transition-colors" href="#">Terms of Service</a></li>
+        <li><a class="hover:text-energy-yellow transition-colors" href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-12 pt-8 border-t border-white/10 text-center font-body-md text-body-md opacity-60">
+    © 2025 BelPower. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  function startChat(prompt) {
+    sessionStorage.setItem('bela_quick_prompt', prompt);
+  }
+</script>
+</body>
+</html>

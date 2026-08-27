@@ -124,7 +124,7 @@ async def _validate_meter_number(value: str, context: dict, session_id: Optional
         return _fail("Please select your electricity provider (DISCO) first.")
 
     # Import here to avoid circular imports at module level
-    from src.integrations.backend import BackendAPI
+    from integrations.mock_backend_api import BackendAPI
     api    = BackendAPI()
     result = await api.verify_meter(
         meter=      cleaned,

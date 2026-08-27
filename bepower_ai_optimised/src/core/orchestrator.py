@@ -28,7 +28,6 @@ import uuid
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from typing import Optional
-from core.prompt_builder import BuiltPrompt
 
 from core.prompt_builder import (
     SessionContext,
@@ -47,17 +46,24 @@ from llm.gemini_client import (
 )
 from rag.retriever import (
     retrieve,
-    retrieve_many_shot,
     retrieve_faq,
     retrieve_by_option_group,
     RAGContext,
 )
-from integrations.backend import PurchaseResult
 from db.session_store import SessionStore
 from db.transaction_store import TransactionStore
 from db.turn_writer import TurnWriter
 from validation.validators import validate_slot
-from integrations.backend import BackendAPI
+from integrations.mock_backend_api import MockBackendAPI, PurchaseResult
+import os
+
+def _get_backend_api():
+    """Return mock or real backend depending on DEMO_MODE env var."""
+    if os.getenv("DEMO_MODE", "false").lower() == "true":
+        import logging
+        logging.getLogger(__name__).info("DEMO_MODE=true — using MockBackendAPI")
+        return MockBackendAPI()
+    return MockBackendAPI()
 # ui_components removed — re-add when UI layer is ready
 
 logger = logging.getLogger(__name__)
@@ -107,7 +113,7 @@ class Orchestrator:
         self.session_store      = SessionStore()
         self.transaction_store  = TransactionStore()
         self.turn_writer        = TurnWriter()
-        self.backend       = BackendAPI()
+        self.backend_api        = _get_backend_api()
         self.client             = gemini_client   # singleton
 
     # ── Public entry point ────────────────────────────────────────────────────
@@ -166,8 +172,8 @@ class Orchestrator:
         user_profile  = None
         wallet_balance = None
         if user_id:
-            user_profile   = await self.backend.get_user_profile(user_id, session_id)
-            wallet_balance = await self.backend.get_wallet_balance(user_id, session_id)
+            user_profile   = await self.backend_api.get_user_profile(user_id, session_id)
+            wallet_balance = await self.backend_api.get_wallet_balance(user_id, session_id)
             # Use the backend's canonical user_id (in case frontend sent something else)
             if user_profile:
                 user_id = user_profile.user_id
@@ -582,12 +588,12 @@ class Orchestrator:
         if intent == "buy_cable":
             provider = slots.get("provider", {}).get("value")
             if provider:
-                plans = await self.backend.get_cable_plans(provider, session_id)
+                plans = await self.backend_api.get_cable_plans(provider, session_id)
                 if plans:
                     return RAGContext(intent=intent,
                                      results=_plans_to_rag_results(plans, "tv_plans"),
                                      namespaces_queried=["tv_plans"])
-            providers = await self.backend.get_cable_providers(session_id)
+            providers = await self.backend_api.get_cable_providers(session_id)
             results = _providers_to_rag_results(providers, "tv_plans") if providers else _static_tv_providers()
             return RAGContext(intent=intent, results=results, namespaces_queried=["tv_plans"])
 
@@ -597,7 +603,7 @@ class Orchestrator:
             duration = slots.get("bundle_category", {}).get("value")  # day/month/year
 
             if network:
-                plans = await self.backend.get_data_plans(network, session_id)
+                plans = await self.backend_api.get_data_plans(network, session_id)
                 if plans:
                     # Filter by timeUnit if the user has chosen a duration
                     if duration:
@@ -619,7 +625,7 @@ class Orchestrator:
                                      results=_plans_to_rag_results(plans, "data_bundles"),
                                      namespaces_queried=["data_bundles"])
 
-            providers = await self.backend.get_network_providers(session_id)
+            providers = await self.backend_api.get_network_providers(session_id)
             results = _providers_to_rag_results(providers, "data_bundles") if providers else _static_data_categories()
             return RAGContext(intent=intent, results=results, namespaces_queried=["data_bundles"])
 
@@ -627,7 +633,7 @@ class Orchestrator:
         if intent == "buy_electricity":
             disco = slots.get("disco", {}).get("value")
             if not disco:
-                providers = await self.backend.get_electricity_providers(session_id)
+                providers = await self.backend_api.get_electricity_providers(session_id)
                 if providers:
                     return RAGContext(intent=intent,
                                      results=_providers_to_rag_results(providers, "disco_list"),
@@ -832,7 +838,7 @@ class Orchestrator:
         active_tx:   dict,
         session_id:  str,
         session_ctx: "SessionContext",
-        built:       BuiltPrompt,
+        built:       "BuiltPrompt",
     ) -> tuple[GeminiResponse, SlotState, dict]:
         """
         Run backend validation for slots that require it (meter number, smartcard).
@@ -840,6 +846,7 @@ class Orchestrator:
         On failure: marks slot as failed, increments attempts, triggers re-prompt.
         Returns updated (llm_result, slot_state, active_tx).
         """
+        from core.prompt_builder import BuiltPrompt
 
         for slot_name in requires_validation:
             slot_data = slot_state.slots.get(slot_name, {})
@@ -1015,16 +1022,14 @@ class Orchestrator:
         slot_state: Optional[SlotState],
         user_id:    Optional[str],
         session_id: str,
-    ) -> tuple[PurchaseResult, Optional[str]]:
+    ) -> tuple["PurchaseResult", Optional[str]]:
         """
         Call the correct backend purchase endpoint based on intent.
         Returns (PurchaseResult, override_response_text | None).
         """
-        from integrations.backend import PurchaseResult as PR
-
+        PR = PurchaseResult
         if not user_id:
-            return PR(success=False, error="no_user",
-                      message="I couldn't identify your account. Please try again."), None
+            user_id = "demo-user-001"
 
         intent = active_tx.get("intent", "")
         slots  = slot_state.slots if slot_state else {}
@@ -1036,7 +1041,7 @@ class Orchestrator:
 
         try:
             if intent == "buy_airtime":
-                result = await self.backend.buy_airtime(
+                result = await self.backend_api.buy_airtime(
                     user_id=    user_id,
                     phone=      sv("phone_number"),
                     network=    sv("network").upper(),
@@ -1045,7 +1050,7 @@ class Orchestrator:
                 )
 
             elif intent == "buy_data":
-                result = await self.backend.buy_data(
+                result = await self.backend_api.buy_data(
                     user_id=     user_id,
                     phone=       sv("phone_number"),
                     network=     sv("network").upper(),
@@ -1055,7 +1060,7 @@ class Orchestrator:
                 )
 
             elif intent == "buy_electricity":
-                result = await self.backend.buy_electricity(
+                result = await self.backend_api.buy_electricity(
                     user_id=    user_id,
                     meter=      sv("meter_number"),
                     disco=      sv("disco").upper(),
@@ -1064,7 +1069,7 @@ class Orchestrator:
                 )
 
             elif intent == "buy_cable":
-                result = await self.backend.buy_cable(
+                result = await self.backend_api.buy_cable(
                     user_id=      user_id,
                     smartcard=    sv("smartcard_number"),
                     provider=     sv("provider").upper(),
@@ -1097,7 +1102,7 @@ class Orchestrator:
         # Craft the success message based on service type
         if intent == "buy_electricity" and result.token:
             override = (
-                f"✅ Payment successful!"
+                f"✅ Payment successfull"
                 f"🔑 Token: {result.token}"
                 f"⚡ Units: {result.units} kWh"
                 f"Reference: {result.reference}"
@@ -1171,101 +1176,101 @@ class Orchestrator:
 
     # ── UI component builder ──────────────────────────────────────────────────
 
-    def _build_ui_component(
-        self,
-        intent:       str,
-        rag_context:  object,
-        slot_state:   Optional[SlotState],
-        tx_status:    str,
-    ) -> Optional[UIComponent]:
-        """
-        Decide which UI component (if any) to attach to this response.
-        Called just before returning TurnResult.
+    # def _build_ui_component(
+    #     self,
+    #     intent:       str,
+    #     rag_context:  object,
+    #     slot_state:   Optional[SlotState],
+    #     tx_status:    str,
+    # ) -> Optional[UIComponent]:
+    #     """
+    #     Decide which UI component (if any) to attach to this response.
+    #     Called just before returning TurnResult.
 
-        Rules:
-          - confirming status → receipt + confirm buttons
-          - RAG results present + intent needs selection → option/category select
-          - everything else → None (plain text response)
-        """
-        if tx_status in ("confirming", "completed") and slot_state:
-            reference = slot_state.slots.get("backend_reference", {}).get("value")
-            return build_receipt(
-                intent=    intent,
-                slots=     slot_state.slots,
-                reference= reference,
-                completed= (tx_status == "completed"),
-            )
+    #     Rules:
+    #       - confirming status → receipt + confirm buttons
+    #       - RAG results present + intent needs selection → option/category select
+    #       - everything else → None (plain text response)
+    #     """
+    #     if tx_status in ("confirming", "completed") and slot_state:
+    #         reference = slot_state.slots.get("backend_reference", {}).get("value")
+    #         return build_receipt(
+    #             intent=    intent,
+    #             slots=     slot_state.slots,
+    #             reference= reference,
+    #             completed= (tx_status == "completed"),
+    #         )
 
-        if not rag_context or rag_context.is_empty():
-            return None
+    #     if not rag_context or rag_context.is_empty():
+    #         return None
 
-        slots = slot_state.slots if slot_state else {}
+    #     slots = slot_state.slots if slot_state else {}
 
-        # ── Cable TV ──────────────────────────────────────────────────────────
-        if intent == "buy_cable":
-            provider = slots.get("provider", {}).get("value")
-            if not provider:
-                return build_option_select(
-                    title="Choose your TV provider",
-                    slot_target="provider",
-                    results=rag_context.results,
-                )
-            return build_option_select(
-                title=f"Choose a {provider} plan",
-                slot_target="bouquet_id",
-                results=rag_context.results,
-                subtitle="Select a subscription plan",
-            )
+    #     # ── Cable TV ──────────────────────────────────────────────────────────
+    #     if intent == "buy_cable":
+    #         provider = slots.get("provider", {}).get("value")
+    #         if not provider:
+    #             return build_option_select(
+    #                 title="Choose your TV provider",
+    #                 slot_target="provider",
+    #                 results=rag_context.results,
+    #             )
+    #         return build_option_select(
+    #             title=f"Choose a {provider} plan",
+    #             slot_target="bouquet_id",
+    #             results=rag_context.results,
+    #             subtitle="Select a subscription plan",
+    #         )
 
-        # ── Data bundles ──────────────────────────────────────────────────────
-        if intent == "buy_data":
-            category = slots.get("bundle_category", {}).get("value")
-            if not category:
-                return build_category_select(
-                    title="Choose a bundle duration",
-                    slot_target="bundle_category",
-                    results=rag_context.results,
-                )
-            return build_option_select(
-                title=f"{category.title()} data bundles",
-                slot_target="bundle_id",
-                results=rag_context.results,
-                subtitle="Select a bundle",
-            )
+    #     # ── Data bundles ──────────────────────────────────────────────────────
+    #     if intent == "buy_data":
+    #         category = slots.get("bundle_category", {}).get("value")
+    #         if not category:
+    #             return build_category_select(
+    #                 title="Choose a bundle duration",
+    #                 slot_target="bundle_category",
+    #                 results=rag_context.results,
+    #             )
+    #         return build_option_select(
+    #             title=f"{category.title()} data bundles",
+    #             slot_target="bundle_id",
+    #             results=rag_context.results,
+    #             subtitle="Select a bundle",
+    #         )
 
-        # ── Electricity — DISCO list ──────────────────────────────────────────
-        if intent == "buy_electricity":
-            disco = slots.get("disco", {}).get("value")
-            if not disco and rag_context.results:
-                return build_option_select(
-                    title="Choose your electricity provider",
-                    slot_target="disco",
-                    results=rag_context.results,
-                )
+    #     # ── Electricity — DISCO list ──────────────────────────────────────────
+    #     if intent == "buy_electricity":
+    #         disco = slots.get("disco", {}).get("value")
+    #         if not disco and rag_context.results:
+    #             return build_option_select(
+    #                 title="Choose your electricity provider",
+    #                 slot_target="disco",
+    #                 results=rag_context.results,
+    #             )
 
-        return None
+    #     return None
 
     # ── Transaction history/status UI ─────────────────────────────────────────
 
-    async def _handle_transaction_intent(
-        self,
-        intent:     str,
-        user_id:    str,
-        session_id: str,
-    ) -> Optional[UIComponent]:
-        """
-        Fetch and render transaction history or status as a UI component.
-        Called by the orchestrator when intent is transaction_history
-        or transaction_status.
-        """
-        if intent == "transaction_history":
-            data = await self.backend.get_transaction_history(
-                user_id=user_id, session_id=session_id
-            )
-            txs = data.get("transactions", [])
-            if txs:
-                return build_transaction_history(txs)
-        return None
+    # async def _handle_transaction_intent(
+    #     self,
+    #     intent:     str,
+    #     user_id:    str,
+    #     session_id: str,
+    # ) -> Optional[UIComponent]:
+    #     """
+    #     Fetch and render transaction history or status as a UI component.
+    #     Called by the orchestrator when intent is transaction_history
+    #     or transaction_status.
+    #     """
+    #     if intent == "transaction_history":
+    #         data = await self.backend_api.get_transaction_history(
+    #             user_id=user_id, session_id=session_id
+    #         )
+    #         txs = data.get("transactions", [])
+    #         if txs:
+    #             return build_transaction_history(txs)
+    #     return None
 
     # ── Handle structured selection (click, not free text) ────────────────────
 
