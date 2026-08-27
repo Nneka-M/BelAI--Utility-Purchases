@@ -10,3 +10,8 @@ build/
 .DS_Store
 *.log
 uv.lock
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
